@@ -22,8 +22,8 @@ Intervalo entre chamadas, em segundos: `{"repositorio.vlibras.gov.br": 1.0, "www
 ## Números
 
 - Itens recebidos (glosa × campo): 1795
-- Itens no corpus: 196
-- Linhas em descartes.jsonl: 1599 (inclui duplicatas fundidas)
+- Itens no corpus: 195
+- Linhas em descartes.jsonl: 1600 (inclui duplicatas fundidas)
 
 | Campo semântico | Glosas recebidas | No corpus |
 |---|---|---|
@@ -33,7 +33,7 @@ Intervalo entre chamadas, em segundos: `{"repositorio.vlibras.gov.br": 1.0, "www
 | ESPORTE OU DIVERSÃO | 136 | 20 |
 | FAMÍLIA | 52 | 9 |
 | LUGARES | 351 | 20 |
-| NATUREZA | 235 | 27 |
+| NATUREZA | 235 | 26 |
 | PROFISSÃO OU TRABALHO | 217 | 23 |
 | SENTIMENTOS | 91 | 27 |
 | VESTUÁRIO E MODA | 148 | 8 |
@@ -52,14 +52,14 @@ Intervalo entre chamadas, em segundos: `{"repositorio.vlibras.gov.br": 1.0, "www
 | R08 | `verbete_ausente` | descarta glosa sem verbete | HIPOTÁLAMO (campo CORPO) | 4 itens |
 | R09 | `sem_portugues` | descarta verbete sem seção em português | RESORT (campo LUGARES) | 1 itens |
 | R10 | `sem_definicao` | descarta seção em português sem lista de definições | RINS (campo CORPO) | 6 itens |
-| R11 | `texto_colapsado` | Unicode NFC, espaços e quebras colapsados, espaço antes de pontuação removido | abelha: a definição vem partida em vários elementos HTML | 316 transformações |
+| R11 | `texto_colapsado` | Unicode NFC, espaços e quebras colapsados, espaço antes de pontuação removido | abelha: a definição vem partida em vários elementos HTML | 315 transformações |
 | R12 | `rotulo_separado` | tira o rótulo entre parênteses da definição e guarda em campos.rotulos | abelha: '(entomologia) designação genérica...' | 451 definições |
-| R13 | `exclui_sentido_marcado` | ignora sentidos figurados, gíria, coloquiais, pejorativos ou antigos | cachorro: '(Pejorativo) indigno ou de mau caráter'; barriga: '(figurado) gravidez' | 68 definições |
+| R13 | `exclui_sentido_marcado` | ignora sentidos figurados, gíria, coloquiais, pejorativos ou antigos | cachorro: '(Pejorativo) indigno ou de mau caráter'; barriga: '(figurado) gravidez'; AVALANCHE: '(Derivação: sentido figurado)' escrito dentro da definição | 71 definições |
 | R14 | `somente_substantivo` | se o verbete tem sentidos de substantivo, só eles valem | cachorro: o adjetivo 'bastante intenso' (frio pra cachorro) vinha antes do animal | 106 verbetes |
 | R15 | `exemplo_sem_aspas` | remove aspas externas do exemplo | braço: exemplo entre aspas no próprio itálico | 15 exemplos |
 | R16 | `exemplo_invalido` | ignora exemplo com menos de 3 palavras ou sem a palavra do verbete | amor: o primeiro itálico da citação é o título da obra | 4 exemplos |
-| R17 | `sem_significado_e_exemplo` | descarta glosa sem sentido não marcado com definição e exemplo | abelha: duas definições e nenhum exemplo | 604 itens |
-| R18 | `sentido_distante` | ignora sentidos depois do 3º de cada classe | água: o único exemplo literal estava no 20º sentido (transparência de pedras); braço: 4º (de móvel) | 442 definições |
+| R17 | `sem_significado_e_exemplo` | descarta glosa sem sentido não marcado com definição e exemplo | abelha: duas definições e nenhum exemplo | 605 itens |
+| R18 | `sentido_distante` | ignora sentidos depois do 3º de cada classe | água: o único exemplo literal estava no 20º sentido (transparência de pedras); braço: 4º (de móvel) | 443 definições |
 | R19 | `classe_sem_numero` | tira o número de homônimo do nome da classe gramatical | MOLHO: 'Substantivo¹'; PRODUTOR: 'Substantivo2' | 2 itens |
 
 ## Exploração dos 20 verbetes (antes de automatizar)

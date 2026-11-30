@@ -44,6 +44,11 @@ class Regras(unittest.TestCase):
         sem_exemplo = '<h1 id="Português">P</h1><h2>Substantivo</h2><ol><li>animal</li></ol>'
         self.assertEqual(normalizar(sem_exemplo).regra, "R17")
 
+    def test_figurado_escrito_na_definicao(self):
+        html = ('<h1 id="Português">P</h1><h2>Substantivo</h2><ol><li>(Derivação: sentido figurado) '
+                'ímpeto<ul><li><i>uma avalanche de lágrimas</i></li></ul></li></ol>')
+        self.assertEqual(normalizar(html, "AVALANCHE").regra, "R17")
+
     def test_chave_ignora_caixa_e_composicao_unicode(self):
         self.assertEqual(coletor.chave({"glosa": "ÁGUA"}), coletor.chave({"gloss": "água"}))
 

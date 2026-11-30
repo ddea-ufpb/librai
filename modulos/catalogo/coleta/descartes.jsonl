@@ -1036,7 +1036,7 @@
 {"campo_semantico": "NATUREZA", "fonte": "bruto/2026-11-30_wiktionary_arbusto.json.gz", "gloss": "ARBUSTO", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
 {"campo_semantico": "NATUREZA", "fonte": "bruto/2026-11-30_wiktionary_areia.json.gz", "gloss": "AREIA", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
 {"campo_semantico": "LUGARES", "fonte": "bruto/2026-11-30_wiktionary_arena.json.gz", "gloss": "ARENA", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
-{"campo_semantico": "ANIMAIS", "fonte": "bruto/2026-11-29_wiktionary_arraia.json.gz", "gloss": "ARRAIA", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
+{"campo_semantico": "ANIMAIS", "fonte": "bruto/2026-11-29_wiktionary_arraia.json.gz", "gloss": "ARRAIA", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo (1 excluído(s) por rótulo)", "regra": "R17"}
 {"campo_semantico": "ESPORTE OU DIVERSÃO", "fonte": "bruto/2026-11-30_wiktionary_arremesso.json.gz", "gloss": "ARREMESSO", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
 {"campo_semantico": "SENTIMENTOS", "fonte": "bruto/2026-11-30_wiktionary_arrependimento.json.gz", "gloss": "ARREPENDIMENTO", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
 {"campo_semantico": "LUGARES", "fonte": "bruto/2026-11-30_wiktionary_arsenal.json.gz", "gloss": "ARSENAL", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
@@ -1051,6 +1051,7 @@
 {"campo_semantico": "NATUREZA", "fonte": "bruto/2026-11-30_wiktionary_aurora.json.gz", "gloss": "AURORA", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo (1 excluído(s) por rótulo)", "regra": "R17"}
 {"campo_semantico": "SENTIMENTOS", "fonte": "bruto/2026-11-30_wiktionary_autoestima.json.gz", "gloss": "AUTOESTIMA", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
 {"campo_semantico": "PROFISSÃO OU TRABALHO", "fonte": "bruto/2026-11-30_wiktionary_autônomo.json.gz", "gloss": "AUTÔNOMO", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
+{"campo_semantico": "NATUREZA", "fonte": "bruto/2026-11-30_wiktionary_avalanche.json.gz", "gloss": "AVALANCHE", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo (2 excluído(s) por rótulo)", "regra": "R17"}
 {"campo_semantico": "LUGARES", "fonte": "bruto/2026-11-30_wiktionary_avenida.json.gz", "gloss": "AVENIDA", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
 {"campo_semantico": "ANIMAIS", "fonte": "bruto/2026-11-29_wiktionary_avestruz.json.gz", "gloss": "AVESTRUZ", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}
 {"campo_semantico": "FAMÍLIA", "fonte": "bruto/2026-11-30_wiktionary_avó.json.gz", "gloss": "AVÓ", "motivo": "nenhum dos 3 primeiros sentidos não marcados tem definição e exemplo", "regra": "R17"}

@@ -20,4 +20,4 @@
 
 - O WikiLibras também foi investigado: em 19 de 20 verbetes os campos de significado e exemplo vieram vazios (o outro não tem entrada exata). A afirmação acima de que o portal usa o Wikcionário não foi confirmada.
 - Licença do Wikcionário confirmada pela própria API: ver `coleta/bruto/`.
-- Resultado: 196 registros em [`coleta/corpus.jsonl`](coleta/corpus.jsonl); regras, números e limitações em [`coleta/REGRAS.md`](coleta/REGRAS.md).
+- Resultado: 195 registros em [`coleta/corpus.jsonl`](coleta/corpus.jsonl); regras, números e limitações em [`coleta/REGRAS.md`](coleta/REGRAS.md).

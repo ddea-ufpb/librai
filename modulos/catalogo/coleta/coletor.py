@@ -314,7 +314,10 @@ def normalizar(registro, contar=lambda regra: None):
             contar("R18")
             continue
         rotulos = [limpar(r, contar) for r in s["rotulos"]]
-        if any(x in r.casefold() for r in rotulos for x in ROTULOS_EXCLUIDOS):
+        # alguns verbetes escrevem o rótulo no próprio texto: "(Derivação: sentido figurado)"
+        texto = s["definicao"].strip()
+        nota = texto[1:texto.index(")")] if texto.startswith("(") and ")" in texto else ""
+        if any(x in r.casefold() for r in rotulos + [nota] for x in ROTULOS_EXCLUIDOS):
             marcados += 1
             contar("R13")
             continue
@@ -398,7 +401,8 @@ REGRAS = {
     "R12": ("rotulo_separado", "tira o rótulo entre parênteses da definição e guarda em campos.rotulos",
             "abelha: '(entomologia) designação genérica...'"),
     "R13": ("exclui_sentido_marcado", "ignora sentidos figurados, gíria, coloquiais, pejorativos ou antigos",
-            "cachorro: '(Pejorativo) indigno ou de mau caráter'; barriga: '(figurado) gravidez'"),
+            "cachorro: '(Pejorativo) indigno ou de mau caráter'; barriga: '(figurado) gravidez'; "
+            "AVALANCHE: '(Derivação: sentido figurado)' escrito dentro da definição"),
     "R14": ("somente_substantivo", "se o verbete tem sentidos de substantivo, só eles valem",
             "cachorro: o adjetivo 'bastante intenso' (frio pra cachorro) vinha antes do animal"),
     "R15": ("exemplo_sem_aspas", "remove aspas externas do exemplo",

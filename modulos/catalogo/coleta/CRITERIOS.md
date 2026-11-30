@@ -30,7 +30,7 @@ de Y quando as três valem:
 
 1. X está no corpus;
 2. a definição de Y não se explica sem X, por uma destas relações: Y é um **tipo de** X; Y é **parte
-   de** X; Y é quem **trabalha em/com** X ou o lugar **onde se faz** X; Y é um **parentesco definido a
+   de** X; Y é **formado por** X (o conjunto definido pelos seus elementos); Y é quem **trabalha em/com** X ou o lugar **onde se faz** X; Y é um **parentesco definido a
    partir de** X;
 3. X não é Y nem sinônimo de Y.
 
