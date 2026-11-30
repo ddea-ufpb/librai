@@ -8,6 +8,7 @@ Somente biblioteca padrão. Nenhum modelo é usado.
 import datetime
 import gzip
 import hashlib
+import html
 import json
 import sys
 import time
@@ -44,6 +45,8 @@ MAX_SENTIDO = 3  # sentidos mais distantes costumam não ser o do sinal
 CLASSES = ("Substantivo", "Adjetivo", "Verbo", "Locução", "Numeral", "Pronome", "Advérbio",
            "Interjeição")
 LICENCA = "CC BY-SA 4.0 (Wikcionário em português)"
+# marcas de exemplo retirado do bruto
+COM_PESSOA, NAO_REVISADO, INVALIDO = "\0pessoa", "\0outro", "\0invalido"
 
 
 # ---------------------------------------------------------------- 1. OBTER
@@ -55,6 +58,61 @@ def sem_pessoas(dados):
         for campo in ("creation_user", "current_user", "creation_user_id", "current_user_id"):
             tarefa.pop(campo, None)
     return json.dumps(resposta, ensure_ascii=False).encode("utf-8")
+
+
+def assinatura(exemplo):
+    texto = limpar_exemplo(limpar(exemplo, lambda regra: None))
+    return hashlib.sha256(texto.encode("utf-8")).hexdigest()[:16]
+
+
+def lista_revisada(nome):
+    """Assinaturas (não o texto) de exemplos já lidos."""
+    return set((AQUI / nome).read_text(encoding="utf-8").split())
+
+
+def reduzir(dados):
+    """Dado pessoal não entra no repositório: do verbete só ficam os títulos de seção, as definições
+    em português e os exemplos revisados que não citam ninguém."""
+    resposta = json.loads(dados)
+    if "error" in resposta:
+        return dados
+    aprovados = lista_revisada("exemplos_aprovados.txt")
+    com_pessoa = lista_revisada("exemplos_com_pessoa.txt")
+
+    def serializar(no):
+        if isinstance(no, str):
+            return html.escape(no, quote=False)
+        if no.tag in ("style", "sup", "link", "ul", "ol", "dl"):
+            return ""
+        if no.tag in Arvore.VAZIAS:
+            return f"<{no.tag}>"
+        atributos = "".join(f' {a}="{html.escape(no.atr[a] or "")}"' for a in ("id", "class") if a in no.atr)
+        return f"<{no.tag}{atributos}>" + "".join(map(serializar, no.filhos)) + f"</{no.tag}>"
+
+    def exemplo(texto):
+        if not texto.startswith("\0"):
+            marca = assinatura(texto)
+            if marca in aprovados:
+                return f"<li><i>{html.escape(texto, quote=False)}</i></li>"
+            if marca in com_pessoa:
+                texto = COM_PESSOA
+            else:
+                texto = NAO_REVISADO if exemplo_valido(texto, titulo(resposta["parse"]["title"])) else INVALIDO
+        return f'<li data-removido="{texto[1:]}"></li>'
+
+    pagina, partes = resposta["parse"], []
+    for tipo, no, _ in percorrer(pagina["text"]):
+        if tipo == "titulo":
+            partes.append(serializar(no))
+            continue
+        partes.append("<ol>")
+        for li in (f for f in no.filhos if isinstance(f, No) and f.tag == "li"):
+            conteudo = "".join(map(serializar, li.filhos))
+            exemplos = "".join(dict.fromkeys(map(exemplo, exemplos_de(li))))
+            partes.append(f"<li>{conteudo}" + (f"<ul>{exemplos}</ul>" if exemplos else "") + "</li>")
+        partes.append("</ol>")
+    reduzida = {"title": pagina["title"], "revid": pagina["revid"], "text": "".join(partes)}
+    return json.dumps({"parse": reduzida}, ensure_ascii=False).encode("utf-8")
 
 
 def obter(origem):
@@ -86,6 +144,8 @@ def obter(origem):
                 temporario = destino.with_suffix(".tmp")
                 if nome.startswith("wikilibras_"):
                     dados = sem_pessoas(dados)
+                elif nome.startswith("wiktionary_"):
+                    dados = reduzir(dados)
                 temporario.write_bytes(gzip.compress(dados, mtime=0))
                 temporario.replace(destino)
                 print("baixado", destino.name, flush=True)
@@ -174,55 +234,67 @@ class Arvore(HTMLParser):
         self.pilha[-1].filhos.append(dados)
 
 
-def sentidos(html):
-    """Definições da seção em português, na ordem do verbete."""
-    saida, estado = [], {"portugues": False, "tem_portugues": False, "classe": None}
+def percorrer(pagina):
+    """Na ordem do verbete: cada título de seção e cada lista de definições em português."""
+    estado = {"portugues": False, "classe": None, "sub": False}
 
     def andar(no):
         for f in no.filhos:
             if not isinstance(f, No):
                 continue
-            if f.tag == "h1":
-                estado["portugues"] = f.atr.get("id") == "Português"
-                estado["tem_portugues"] |= estado["portugues"]
-                estado["classe"] = None
-            elif f.tag in ("h2", "h3", "h4"):
+            if f.tag in ("h1", "h2", "h3", "h4"):
                 cabecalho = " ".join(f.texto().split())
-                if cabecalho.startswith(CLASSES):
-                    estado["classe"] = cabecalho
-                elif f.tag == "h2":
-                    estado["classe"] = None
-                estado["sub"] = f.tag != "h2" and not cabecalho.startswith(CLASSES)
+                if f.tag == "h1":
+                    estado.update(portugues=f.atr.get("id") == "Português", classe=None, sub=False)
+                else:
+                    if cabecalho.startswith(CLASSES):
+                        estado["classe"] = cabecalho
+                    elif f.tag == "h2":
+                        estado["classe"] = None
+                    estado["sub"] = f.tag != "h2" and not cabecalho.startswith(CLASSES)
+                yield "titulo", f, None
             elif f.tag == "ol":
-                if estado["portugues"] and estado["classe"] and not estado.get("sub"):
-                    for li in f.filhos:
-                        if isinstance(li, No) and li.tag == "li":
-                            definicao(li, estado["classe"])
+                if estado["portugues"] and estado["classe"] and not estado["sub"]:
+                    yield "lista", f, estado["classe"]
             else:
-                andar(f)
+                yield from andar(f)
 
-    def definicao(li, classe):
-        bruta = li.texto(pular=("ul", "ol", "dl"))
-        if not bruta.strip():
-            return
-        exemplos = []
-        for bloco in li.todos("ul", "dl", "ol"):
-            for item in bloco.filhos:
-                if isinstance(item, No) and item.tag in ("li", "dd"):
-                    citacoes = list(item.todos("dd"))
-                    for alvo in citacoes or [item]:
-                        italicos = [i.texto() for i in alvo.todos("i")]
-                        if italicos:
-                            exemplos.append(max(italicos, key=len))
-        saida.append({
-            "classe": classe,
-            "definicao": bruta,
-            "rotulos": [s.texto() for s in li.todos("span") if s.atr.get("class") == "escopo"],
-            "exemplos": list(dict.fromkeys(exemplos)),
-        })
+    yield from andar(Arvore(pagina).raiz)
 
-    andar(Arvore(html).raiz)
-    return estado["tem_portugues"], saida
+
+def exemplos_de(li):
+    """Itálicos das sublistas de uma definição; exemplo retirado do bruto vira marca."""
+    exemplos = []
+    for bloco in li.todos("ul", "dl", "ol"):
+        for item in bloco.filhos:
+            if isinstance(item, No) and item.tag in ("li", "dd"):
+                if "data-removido" in item.atr:
+                    exemplos.append("\0" + item.atr["data-removido"])
+                    continue
+                for alvo in list(item.todos("dd")) or [item]:
+                    italicos = [i.texto() for i in alvo.todos("i")]
+                    if italicos:
+                        exemplos.append(max(italicos, key=len))
+    return list(dict.fromkeys(exemplos))
+
+
+def sentidos(pagina):
+    """Definições da seção em português, na ordem do verbete."""
+    saida, tem_portugues = [], False
+    for tipo, no, classe in percorrer(pagina):
+        if tipo == "titulo":
+            tem_portugues |= no.tag == "h1" and no.atr.get("id") == "Português"
+            continue
+        for li in (f for f in no.filhos if isinstance(f, No) and f.tag == "li"):
+            definicao = li.texto(pular=("ul", "ol", "dl"))
+            if definicao.strip():
+                saida.append({
+                    "classe": classe,
+                    "definicao": definicao,
+                    "rotulos": [x.texto() for x in li.todos("span") if x.atr.get("class") == "escopo"],
+                    "exemplos": exemplos_de(li),
+                })
+    return tem_portugues, saida
 
 
 def extrair(bruto):
@@ -289,6 +361,11 @@ def contem_palavra(exemplo, palavra):
     return any(p.strip('.,;:!?"“”()').startswith(raiz) for p in exemplo.casefold().split())
 
 
+def exemplo_valido(bruto, palavra):
+    exemplo = limpar_exemplo(limpar(bruto, lambda regra: None))
+    return len(exemplo.split()) >= 3 and contem_palavra(exemplo, palavra)
+
+
 def normalizar(registro, contar=lambda regra: None):
     """registro = {glosa, campos_semanticos, verbete}. Devolve o item do corpus ou Descarte."""
     glosa, v = registro["glosa"], registro["verbete"]
@@ -306,7 +383,7 @@ def normalizar(registro, contar=lambda regra: None):
     substantivos = [x for x in v["sentidos"] if x["classe"].startswith("Substantivo")]
     if substantivos and len(substantivos) < len(v["sentidos"]):
         contar("R14")
-    marcados, achado, posicao = 0, None, {}
+    marcados, achado, posicao, citava = 0, None, {}, False
     for s in substantivos or v["sentidos"]:
         classe = s["classe"].rstrip(" _0123456789¹²³")
         indice = posicao[s["classe"]] = posicao.get(s["classe"], 0) + 1
@@ -323,11 +400,19 @@ def normalizar(registro, contar=lambda regra: None):
             continue
         significado = sem_rotulo(limpar(s["definicao"], contar), rotulos, contar)
         for bruto in s["exemplos"]:
+            if bruto == COM_PESSOA:
+                citava = True
+                continue
+            if bruto == NAO_REVISADO:
+                continue
+            if bruto == INVALIDO:
+                contar("R16")
+                continue
             colapsado = limpar(bruto, contar)
             exemplo = limpar_exemplo(colapsado)
             if exemplo != colapsado:
                 contar("R15")
-            if len(exemplo.split()) < 3 or not contem_palavra(exemplo, palavra):
+            if not exemplo_valido(bruto, palavra):
                 contar("R16")
                 continue
             if significado and not achado:
@@ -336,10 +421,14 @@ def normalizar(registro, contar=lambda regra: None):
                 achado = (indice, significado, exemplo, classe, rotulos)
         if achado:
             break
+    if not achado and citava:
+        return Descarte("R20", "o exemplo de uso citava uma pessoa e não há outro revisado que o substitua")
     if not achado:
         return Descarte("R17", f"nenhum dos {MAX_SENTIDO} primeiros sentidos não marcados tem definição e exemplo"
                         + (f" ({marcados} excluído(s) por rótulo)" if marcados else ""))
     indice, significado, exemplo, classe, rotulos = achado
+    if citava:
+        contar("R20")
 
     url = ("https://pt.wiktionary.org/w/index.php?"
            + urllib.parse.urlencode({"title": v["titulo"], "oldid": v["revisao"]}))
@@ -415,6 +504,9 @@ REGRAS = {
             "água: o único exemplo literal estava no 20º sentido (transparência de pedras); braço: 4º (de móvel)"),
     "R19": ("classe_sem_numero", "tira o número de homônimo do nome da classe gramatical",
             "MOLHO: 'Substantivo¹'; PRODUTOR: 'Substantivo2'"),
+    "R20": ("exemplo_cita_pessoa", "recusa exemplo que nomeia ou identifica uma pessoa (lista revisada); "
+            "usa outro exemplo revisado ou descarta o item",
+            "ABOBRINHA e TERREMOTO: o exemplo citava criança, com nome e idade"),
 }
 UNIDADE = {"R11": "transformações", "R12": "definições", "R13": "definições", "R14": "verbetes", "R18": "definições",
            "R15": "exemplos", "R16": "exemplos"}
@@ -426,8 +518,9 @@ LIMITES = [
     "Nenhuma regra decide isso com certeza; `campos.sentido_indice` e `campos.campos_semanticos` permitem revisar.",
     "- Glosas com `&` ou `_` ficam de fora, o que elimina muitos sinais compostos.",
     "- Só entram verbetes com exemplo de uso, e só as primeiras glosas de cada campo em ordem SHA-1.",
-    "- Alguns exemplos são citações de notícias ou obras que mencionam pessoas públicas; nenhum dado de "
-    "usuário ou de colaborador é gravado no corpus. A autoria das citações está na revisão apontada por `url_verbete`.",
+    "- A revisão de dados pessoais (R20) foi feita por leitura, com um assistente de IA; vale conferir. "
+    "Exemplo ainda não revisado fica de fora.",
+    "- Os commits anteriores a essa revisão continuam no histórico do Git com os textos antigos.",
     "- Os termos da Suíte VLibras não declaram licença de reuso para a lista de glosas.", "",
 ]
 
@@ -447,9 +540,11 @@ def relatorio(corpus, descartes, contagem, exploracao, campos):
         f"| Wikcionário em português | {WIKT} (`action=parse`) | {datas('wiktionary')} | {LICENCA}; "
         "`campos.url_verbete` aponta a revisão exata, com autoria no histórico |",
         "", f"Intervalo entre chamadas, em segundos: `{json.dumps(INTERVALO)}`. HTTP 429 respeita "
-        "`Retry-After`. Os arquivos de `bruto/` são a resposta original, apenas comprimida com gzip. "
-        "Única exceção: nas respostas do WikiLibras os campos de usuário (`creation_user`, "
-        "`current_user` e seus ids) são removidos antes de gravar, por serem dado pessoal.",
+        "`Retry-After`.", "", "Os arquivos de `bruto/` **não são cópia integral** das respostas, para não "
+        "publicar dado pessoal. Wikcionário: ficam o título, a revisão, os títulos de seção, as definições em "
+        "português e só os exemplos revisados (`exemplos_aprovados.txt`, por assinatura SHA-256); os demais "
+        "viram uma marca vazia. WikiLibras: sem os campos de usuário. O original de cada verbete está na "
+        "revisão apontada por `url_verbete`.",
         "", "## Números", "",
         f"- Itens recebidos (glosa × campo): {sum(campos.values())}",
         f"- Itens no corpus: {len(corpus)}",

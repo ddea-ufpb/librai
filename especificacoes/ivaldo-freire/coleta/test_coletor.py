@@ -49,6 +49,20 @@ class Regras(unittest.TestCase):
                 'ímpeto<ul><li><i>uma avalanche de lágrimas</i></li></ul></li></ol>')
         self.assertEqual(normalizar(html, "AVALANCHE").regra, "R17")
 
+    def test_bruto_so_tem_exemplo_revisado(self):
+        aprovados = coletor.lista_revisada("exemplos_aprovados.txt")
+        self.assertFalse(aprovados & coletor.lista_revisada("exemplos_com_pessoa.txt"))
+        for p in coletor.BRUTO.glob("*_wiktionary_*.gz"):
+            for s in coletor.extrair(p)[0].get("sentidos", []):
+                for e in s["exemplos"]:
+                    self.assertTrue(e.startswith("\0") or coletor.assinatura(e) in aprovados, p.name)
+
+    def test_reducao_retira_exemplo_nao_revisado(self):
+        bruto = json.dumps({"parse": {"title": "gato", "revid": 1, "text":
+                '<h1 id="Português">P</h1><h2>Substantivo</h2><ol><li>animal<ul><li><i>O gato de Fulano '
+                'de Tal</i></li></ul></li></ol>'}}).encode()
+        self.assertNotIn(b"Fulano", coletor.reduzir(bruto))
+
     def test_chave_ignora_caixa_e_composicao_unicode(self):
         self.assertEqual(coletor.chave({"glosa": "ÁGUA"}), coletor.chave({"gloss": "água"}))
 

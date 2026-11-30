@@ -57,4 +57,7 @@ Esse commit precisa existir **antes** da primeira execução do enriquecedor.
 
 ## Sorteio
 
-`random.Random(20261129).sample(corpus ordenado por chave, 40)`; ver `gabarito.py`.
+Sorteio original: `random.Random(20261129).sample(corpus ordenado por chave, 40)` (commit `b3a12b3`).
+Depois da retirada de exemplos com dado pessoal, quem continuou no corpus ficou no gabarito, na mesma
+posição; só as vagas dos itens removidos foram sorteadas de novo, com a mesma semente, entre os itens que
+não estavam no sorteio. Ver `gabarito.py`.

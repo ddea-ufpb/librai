@@ -19,6 +19,12 @@ GABARITO = AQUI / "gabarito.jsonl"
 SEMENTE = 20261129
 TAMANHO = 40
 MAX_PRE = 3
+# sorteio de 30/11 (commit b3a12b3): quem continua no corpus fica na mesma posição
+SORTEIO_ANTERIOR = (
+    "MELANINA PELE MÚSCULO MANDIOCA GALINHA CABEÇA ESTRADA DESERTO CÔNJUGE HORMÔNIO TRISTEZA FOTÓGRAFO "
+    "FLORESTA TUCANO MARIPOSA GINÁSTICA BRINCADEIRA GENEROSIDADE JOELHO GARGANTA HABITAT EDITOR BIOMA ROCHA "
+    "JOGO ARMAZÉM ADMIRAÇÃO BOLO PREOCUPAÇÃO TERREMOTO CORAÇÃO PEIXE MUSEU LÍNGUA REGATA ENTRETENIMENTO "
+    "CERVEJA MERCADO ROSTO PEDRA").split()
 ROTULOS = ("designa_concreto", "entende_sem_especialista", "nivel_dificuldade", "pre_requisitos",
            "rotulado_em")
 
@@ -33,8 +39,11 @@ def nivel(concreto, sem_especialista):
 
 
 def sortear(corpus):
-    ordenado = sorted(corpus, key=lambda i: i["chave"])
-    escolhidos = random.Random(SEMENTE).sample(ordenado, TAMANHO)
+    por_glosa = {i["campos"]["gloss"]: i for i in corpus}
+    fora = sorted((i for g, i in por_glosa.items() if g not in SORTEIO_ANTERIOR), key=lambda i: i["chave"])
+    vagas = sum(g not in por_glosa for g in SORTEIO_ANTERIOR)
+    novos = iter(random.Random(SEMENTE).sample(fora, vagas))
+    escolhidos = [por_glosa.get(g) or next(novos) for g in SORTEIO_ANTERIOR]
     return [{"id": i["id"], "chave": i["chave"], "gloss": i["campos"]["gloss"], "texto": i["texto"],
              "campos_semanticos": i["campos"]["campos_semanticos"], **dict.fromkeys(ROTULOS)}
             for i in escolhidos]

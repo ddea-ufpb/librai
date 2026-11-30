@@ -17,26 +17,28 @@ python -m unittest -v
 | WikiLibras (inspeção) | https://wikiback.vlibras.gov.br/dictionary-published/1 | 2026-11-30 | mesmos termos |
 | Wikcionário em português | https://pt.wiktionary.org/w/api.php (`action=parse`) | 2026-11-29, 2026-11-30 | CC BY-SA 4.0 (Wikcionário em português); `campos.url_verbete` aponta a revisão exata, com autoria no histórico |
 
-Intervalo entre chamadas, em segundos: `{"repositorio.vlibras.gov.br": 1.0, "www.vlibras.gov.br": 1.0, "wikiback.vlibras.gov.br": 1.5, "pt.wiktionary.org": 1.0}`. HTTP 429 respeita `Retry-After`. Os arquivos de `bruto/` são a resposta original, apenas comprimida com gzip. Única exceção: nas respostas do WikiLibras os campos de usuário (`creation_user`, `current_user` e seus ids) são removidos antes de gravar, por serem dado pessoal.
+Intervalo entre chamadas, em segundos: `{"repositorio.vlibras.gov.br": 1.0, "www.vlibras.gov.br": 1.0, "wikiback.vlibras.gov.br": 1.5, "pt.wiktionary.org": 1.0}`. HTTP 429 respeita `Retry-After`.
+
+Os arquivos de `bruto/` **não são cópia integral** das respostas, para não publicar dado pessoal. Wikcionário: ficam o título, a revisão, os títulos de seção, as definições em português e só os exemplos revisados (`exemplos_aprovados.txt`, por assinatura SHA-256); os demais viram uma marca vazia. WikiLibras: sem os campos de usuário. O original de cada verbete está na revisão apontada por `url_verbete`.
 
 ## Números
 
 - Itens recebidos (glosa × campo): 1795
-- Itens no corpus: 195
-- Linhas em descartes.jsonl: 1600 (inclui duplicatas fundidas)
+- Itens no corpus: 161
+- Linhas em descartes.jsonl: 1634 (inclui duplicatas fundidas)
 
 | Campo semântico | Glosas recebidas | No corpus |
 |---|---|---|
-| ANIMAIS | 138 | 20 |
-| COMIDAS E BEBIDAS | 229 | 19 |
-| CORPO | 198 | 23 |
-| ESPORTE OU DIVERSÃO | 136 | 20 |
-| FAMÍLIA | 52 | 9 |
-| LUGARES | 351 | 20 |
-| NATUREZA | 235 | 26 |
-| PROFISSÃO OU TRABALHO | 217 | 23 |
-| SENTIMENTOS | 91 | 27 |
-| VESTUÁRIO E MODA | 148 | 8 |
+| ANIMAIS | 138 | 19 |
+| COMIDAS E BEBIDAS | 229 | 16 |
+| CORPO | 198 | 19 |
+| ESPORTE OU DIVERSÃO | 136 | 17 |
+| FAMÍLIA | 52 | 8 |
+| LUGARES | 351 | 13 |
+| NATUREZA | 235 | 24 |
+| PROFISSÃO OU TRABALHO | 217 | 13 |
+| SENTIMENTOS | 91 | 25 |
+| VESTUÁRIO E MODA | 148 | 7 |
 
 ## Regras (uma por linha)
 
@@ -52,15 +54,16 @@ Intervalo entre chamadas, em segundos: `{"repositorio.vlibras.gov.br": 1.0, "www
 | R08 | `verbete_ausente` | descarta glosa sem verbete | HIPOTÁLAMO (campo CORPO) | 4 itens |
 | R09 | `sem_portugues` | descarta verbete sem seção em português | RESORT (campo LUGARES) | 1 itens |
 | R10 | `sem_definicao` | descarta seção em português sem lista de definições | RINS (campo CORPO) | 6 itens |
-| R11 | `texto_colapsado` | Unicode NFC, espaços e quebras colapsados, espaço antes de pontuação removido | abelha: a definição vem partida em vários elementos HTML | 315 transformações |
-| R12 | `rotulo_separado` | tira o rótulo entre parênteses da definição e guarda em campos.rotulos | abelha: '(entomologia) designação genérica...' | 451 definições |
-| R13 | `exclui_sentido_marcado` | ignora sentidos figurados, gíria, coloquiais, pejorativos ou antigos | cachorro: '(Pejorativo) indigno ou de mau caráter'; barriga: '(figurado) gravidez'; AVALANCHE: '(Derivação: sentido figurado)' escrito dentro da definição | 71 definições |
+| R11 | `texto_colapsado` | Unicode NFC, espaços e quebras colapsados, espaço antes de pontuação removido | abelha: a definição vem partida em vários elementos HTML | 325 transformações |
+| R12 | `rotulo_separado` | tira o rótulo entre parênteses da definição e guarda em campos.rotulos | abelha: '(entomologia) designação genérica...' | 458 definições |
+| R13 | `exclui_sentido_marcado` | ignora sentidos figurados, gíria, coloquiais, pejorativos ou antigos | cachorro: '(Pejorativo) indigno ou de mau caráter'; barriga: '(figurado) gravidez'; AVALANCHE: '(Derivação: sentido figurado)' escrito dentro da definição | 70 definições |
 | R14 | `somente_substantivo` | se o verbete tem sentidos de substantivo, só eles valem | cachorro: o adjetivo 'bastante intenso' (frio pra cachorro) vinha antes do animal | 106 verbetes |
-| R15 | `exemplo_sem_aspas` | remove aspas externas do exemplo | braço: exemplo entre aspas no próprio itálico | 15 exemplos |
+| R15 | `exemplo_sem_aspas` | remove aspas externas do exemplo | braço: exemplo entre aspas no próprio itálico | 8 exemplos |
 | R16 | `exemplo_invalido` | ignora exemplo com menos de 3 palavras ou sem a palavra do verbete | amor: o primeiro itálico da citação é o título da obra | 4 exemplos |
 | R17 | `sem_significado_e_exemplo` | descarta glosa sem sentido não marcado com definição e exemplo | abelha: duas definições e nenhum exemplo | 605 itens |
-| R18 | `sentido_distante` | ignora sentidos depois do 3º de cada classe | água: o único exemplo literal estava no 20º sentido (transparência de pedras); braço: 4º (de móvel) | 443 definições |
-| R19 | `classe_sem_numero` | tira o número de homônimo do nome da classe gramatical | MOLHO: 'Substantivo¹'; PRODUTOR: 'Substantivo2' | 2 itens |
+| R18 | `sentido_distante` | ignora sentidos depois do 3º de cada classe | água: o único exemplo literal estava no 20º sentido (transparência de pedras); braço: 4º (de móvel) | 463 definições |
+| R19 | `classe_sem_numero` | tira o número de homônimo do nome da classe gramatical | MOLHO: 'Substantivo¹'; PRODUTOR: 'Substantivo2' | 1 itens |
+| R20 | `exemplo_cita_pessoa` | recusa exemplo que nomeia ou identifica uma pessoa (lista revisada); usa outro exemplo revisado ou descarta o item | ABOBRINHA e TERREMOTO: o exemplo citava criança, com nome e idade | 44 itens |
 
 ## Exploração dos 20 verbetes (antes de automatizar)
 
@@ -94,5 +97,6 @@ Dos 20 verbetes, o WikiLibras trouxe significado e exemplo vazios (`task_descrip
 - O Wikcionário descreve a palavra em português, não o sinal. Em homônimos o sentido escolhido pode não ser o do campo semântico (BOTÃO como flor em vestuário, SERRA como ferramenta em natureza). Nenhuma regra decide isso com certeza; `campos.sentido_indice` e `campos.campos_semanticos` permitem revisar.
 - Glosas com `&` ou `_` ficam de fora, o que elimina muitos sinais compostos.
 - Só entram verbetes com exemplo de uso, e só as primeiras glosas de cada campo em ordem SHA-1.
-- Alguns exemplos são citações de notícias ou obras que mencionam pessoas públicas; nenhum dado de usuário ou de colaborador é gravado no corpus. A autoria das citações está na revisão apontada por `url_verbete`.
+- A revisão de dados pessoais (R20) foi feita por leitura, com um assistente de IA; vale conferir. Exemplo ainda não revisado fica de fora.
+- Os commits anteriores a essa revisão continuam no histórico do Git com os textos antigos.
 - Os termos da Suíte VLibras não declaram licença de reuso para a lista de glosas.
