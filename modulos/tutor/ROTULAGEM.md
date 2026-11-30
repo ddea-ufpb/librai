@@ -2,7 +2,7 @@
 
 `gabarito.jsonl` traz os 40 itens sorteados por `amostrar.py` (semente `26112026`) com dois rótulos: `configuracao_mao` e `movimento`. Ele foi gerado por `validar_gabarito.py` a partir de `amostra_para_rotular.jsonl`, antes de qualquer execução do enriquecedor.
 
-**Autoria dos rótulos:** proposta gerada com assistência do Claude (Anthropic) em 30/11/2026, a partir apenas do texto do verbete, sem saída de modelo local. Revisão item a item pelo aluno: **pendente**.
+**Autoria dos rótulos:** proposta gerada com assistência do Claude (Anthropic) em 30/11/2026, a partir apenas do texto do verbete, sem saída de modelo local. Revisão item a item pelo aluno: **concluída em 30/11/2026**, com os 40 rótulos conferidos contra o texto e mantidos sem alteração.
 
 ## Por que o rótulo não é a cópia do texto
 
