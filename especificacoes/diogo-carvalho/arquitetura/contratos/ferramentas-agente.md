@@ -53,8 +53,8 @@ class RecognitionResult:
 
 | Aspecto | Contrato |
 |---|---|
-| Modelo | O classificador **já existente** do LibrAI (`models/librai_rf.joblib`): Random Forest do scikit-learn sobre os 21 pontos de **uma** mão por quadro, treinado com letras estáticas do alfabeto manual, mão esquerda e palma voltada para a câmera |
-| Algoritmo | (1) seleciona os quadros com mão detectada; (2) se `handedness = Right`, espelha o eixo x (`x → 1 − x`) para equivaler à mão esquerda do treino; (3) normaliza os pontos como no `collect.py`/`train.py` do LibrAI; (4) aplica `predict_proba` em cada quadro; (5) `label` = classe com maior probabilidade média entre os quadros; `confidence` = essa probabilidade média. A média sobre os quadros dá estabilidade ao reconhecimento de um sinal estático mantido por cerca de 3 s |
+| Modelo | O classificador **já existente** do LibrAI (`models/librai_rf.joblib`): Random Forest do scikit-learn sobre os 21 pontos de **uma** mão por quadro, salvo com `scikit-learn==1.7.2`. Treinado por uma pessoa com a **mão direita**, palma voltada para a câmera e o quadro espelhado (`cv2.flip(frame, 1)`) antes da detecção; 4.065 amostras de 20 letras estáticas: `A B C D E F G I L M N O P Q R S T U V W`. Licença MIT (copiar com o aviso de copyright do original) |
+| Algoritmo | (1) seleciona os quadros com mão detectada (uma mão por quadro; com duas, pede nova captura); (2) espelha o eixo x (`x → 1 − x`) em **todo** quadro, emulando o `cv2.flip` do original (o navegador entrega o quadro sem espelho); (3) leva os pontos a coordenadas proporcionais aos pixels do quadro (o mecanismo — dimensões no payload ou proporção fixa na captura — é decidido no plano da Fase 3) e normaliza como no `collect.py`/`app.py` do LibrAI: subtrai o pulso (ponto 0) de cada ponto e divide pela distância 2D pulso → base do dedo médio (ponto 9), com divisor mínimo `1e-6`; vetor de 42 valores `x0, y0, …, x20, y20` (o `z` recebido não entra no modelo); a equivalência com o original é provada com fixtures reais; (4) aplica `predict_proba` em cada quadro; (5) `label` = classe com maior probabilidade média entre os quadros; `confidence` = essa probabilidade média. A média sobre os quadros dá estabilidade ao reconhecimento de um sinal estático mantido por cerca de 3 s |
 | Execução | Em processo do pool de tamanho fixo (`RECOGNIZER_WORKERS`), via `asyncio.wait_for(..., timeout=5)` ([ADR-0004](../adr/0004-isolar-inferencia-em-pool-de-processos.md)) |
 | Pré-condição | ≥ `MIN_HAND_FRAMES` (10) quadros com ao menos uma mão; senão levanta `NoHandDetected` → `no_hand_detected` 422 (REQ-28) |
 | Erros | `RecognizerBusy` (fila no `RECOGNIZER_QUEUE_LIMIT`) e `RecognizerTimeout` → `recognizer_unavailable` 503 (REQ-27) |
@@ -111,7 +111,7 @@ class Feedback:
 | Entrada ao LLM | Só `gloss`, `decision`, `decision_reason`, `recognized_gloss`, `attempt_number`, `max_attempts_per_sign`. **Sem** dado pessoal, sem `landmarks`, sem nome do aluno |
 | Saída | Texto livre truncado a 280 caracteres; o LLM **não** devolve nem altera `decision` (REQ-20) |
 | Tempo-limite | `LLM_TIMEOUT` = 3 s → fallback (REQ-21) |
-| Fallback | Template por `decision_reason`: `correct` → "Isso! Você fez {gloss}." · `wrong_sign` → "Parece que saiu {recognized_gloss}. Confira a referência de {gloss} e tente de novo." · `low_confidence` → "Quase lá — tente de novo com as mãos bem no centro do quadro." · `max_attempts_reached` → "Vamos seguir e voltar a {gloss} depois." |
+| Fallback | Template por `decision_reason`: `correct` → "Isso! Você fez {gloss}." · `wrong_sign` → "O sistema reconheceu {recognized_gloss} nesta tentativa. Quer rever o exemplo e tentar de novo?" · `low_confidence` → "Quase lá — tente de novo com as mãos bem no centro do quadro." · `max_attempts_reached` → "Vamos seguir e voltar a {gloss} depois." |
 | Configuração | `LIBRAI_LLM_PROVIDER` = `none` \| `local` \| `api`; com `none`, sempre template (permite rodar sem LLM e nos testes) |
 | Requisitos | REQ-20, REQ-21 |
 

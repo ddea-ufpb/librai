@@ -23,8 +23,9 @@ Quem tem acesso a um intérprete ou a um professor resolve isso. A maioria não 
 
 Apresenta uma tarefa de sinalização, captura a tentativa pela câmera, usa um modelo de
 reconhecimento para avaliar o que foi feito, e **decide o próximo passo** a partir do resultado:
-repetir com dica, repetir sem dica, ou avançar. O agente conduz a sessão; o modelo é ferramenta
-dentro dela, não o produto.
+repetir ou avançar. Ao pedir para repetir, o retorno explica o motivo e pode trazer uma dica
+(ver [ACOMODACOES.md](especificacoes/ACOMODACOES.md), B-02). O agente conduz a sessão; o
+modelo é ferramenta dentro dela, não o produto.
 
 ## Quem usa
 
@@ -47,10 +48,10 @@ concorrente, desempenho medido e testes — os cinco, sozinho.
 
 | # | Módulo | Responsável | O que faz |
 |---|---|---|---|
-| 1 | `captura` | *a definir* | Recebe a tentativa do estudante, valida, enfileira e persiste o registro da tentativa |
-| 2 | `tutor` | *a definir* | Agente que lê o resultado e decide repetir, dar dica ou avançar; mantém o estado da sessão |
-| 3 | `catalogo` | *a definir* | Vocabulário, trilhas e histórico de tentativas; API de consulta |
-| 4 | `progresso` | *a definir* | Progresso do estudante, painel do professor e relatórios |
+| 1 | `captura` | Diogo | Recebe a tentativa do estudante, valida o payload, aguarda vaga no pool de reconhecimento (espera limitada a 2×N, 503 acima disso; sem fila persistente) e chama o reconhecedor |
+| 2 | `tutor` | Diogo | Agente que lê o resultado e decide repetir ou avançar (a dica vai no retorno de uma repetição); mantém o estado da sessão e é o único dono da gravação da tentativa (`record_attempt`) |
+| 3 | `catalogo` | Ivaldo | Vocabulário, trilhas e histórico de tentativas; API de consulta |
+| 4 | `progresso` | Ivaldo | Progresso do estudante, painel do professor e relatórios |
 
 **Contrato principal:** o resultado da tentativa — identificador do sinal esperado, o que o modelo
 reconheceu e a confiança. O tutor decide a partir disso e nunca a partir do vídeo.

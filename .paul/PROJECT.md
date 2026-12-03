@@ -134,7 +134,7 @@ None yet.
 | Layout híbrido: pacote por módulo em `modulos/<m>/` + API FastAPI e SQLite únicos em `app/api` | Respeita a independência do README e o C4/ADR-0005 | 2026-11-30 | Active |
 | Deploy = imagens no GHCR publicadas só com CI verde | Sem servidor para manter na Fase 1 | 2026-11-30 | Active |
 | Imagens GHCR privadas; `sha-<commit>` + `latest`; sem servidor, demo local com Compose; sem limpeza automática (A-03/04/06/09) | Respostas de Diogo e Ivaldo | 2026-12-01 | Active |
-| PR + `ci-ok` obrigatórios na `main`, sem revisão; ativar após a 1ª execução do CI (A-05) | Proposta aceita; ação do admin | 2026-12-01 | Pending admin |
+| PR + `ci-ok` obrigatórios na `main`, sem revisão; ativar após a 1ª execução do CI (A-05) | Proposta aceita; ação do admin | 2026-12-01 | Active (todos são admin) |
 | Next 15 mantido; avisos do `npm audit` revistos antes da Fase 5 (A-08) | Stack fixada | 2026-12-01 | Active |
 | "Dica" é conteúdo do feedback em `REPEAT`; enum, DDL e `decide_next` inalterados; README a ajustar (B-02) | Coerência com ADR-0001 | 2026-12-01 | Active |
 | Prática e `curriculum_order` só com as 20 letras do modelo; glosas lexicais não geram tentativa nem ganham rótulo fictício (B-04) | Modelo atual só reconhece letras estáticas | 2026-12-01 | Active |

@@ -53,13 +53,13 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - npm audit: postcss vulnerável via next 15 (1 moderada, 1 alta); risco aceito (A-08), reavaliar antes da Fase 5
 - CI local em /mnt/e (NTFS/WSL) leva ~5 min; em disco Linux 35 s
 - `scripts/ci.sh`: gravar +x no primeiro commit (`git add --chmod=+x`); core.filemode=false
-- AC-5 do 01-01 ainda não validado no GitHub (sem push)
+- AC-5 do 01-01 validado no GitHub em 03/12: o 1º run (47189717614) falhou em `test_dois_processos…` — bug real: `PRAGMA journal_mode = WAL` em banco novo devolve "database is locked" sem consultar o busy_timeout. Corrigido em `conectar` (`_ativar_wal` repete até o prazo); teste agora com 8 processos; reprodução: 25 falhas em 320 processos antes, 0 depois
 - check_integrity.sql cobre só posição × resultados; tentativa REPEAT sem bump de version não é detectada (decidir na fase 7)
 - sqlite3 CLI ausente na máquina: uso documentado do check_integrity não exercitado
 
 - PERGUNTAS.md respondido (367000c, a79bbe3). Pendências que sobraram:
-  - Admin/owner ainda não identificado (A-01); Actions + política de pacotes da org só se confirmam no 1º push (A-02)
-  - Correções de spec a cargo de Diogo (não editamos `especificacoes/`): R-07 e `ferramentas-agente.md` §2 (mão direita, `cv2.flip`, 42 valores x/y); README (B-02 dica, D-01 "enfileira")
+  - A-01: todos os colaboradores são admin; A-02: Actions e política de pacotes liberam a publicação
+  - Correções de spec aplicadas (R-07, `ferramentas-agente.md` §2 e §4, README) e registradas em `especificacoes/ACOMODACOES.md`, que também lista o que ainda muda nas Fases 2–4
   - Proporção da câmera: estratégia aceita (coordenadas proporcionais aos pixels); mecanismo no plano da Fase 3
   - Glosas lexicais: estratégia aceita (fora do banco no MVP; decidir A07 no plano da Fase 4)
   - Espelhamento: estratégia aceita (`x → 1 − x` em todo quadro); validar com fixtures na Fase 3
