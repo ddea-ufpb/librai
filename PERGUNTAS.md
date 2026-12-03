@@ -262,5 +262,7 @@ Decisões já tomadas (não reabrir sem motivo): layout híbrido (pacote por mó
 | D-06 | Diogo | 01/12/2026 | Baseline proposto em Compose com quatro CPUs. | Plano de captura |
 | D-07 | Diogo | 01/12/2026 | Medir na Fase 3 e registrar o limiar em ADR. | Plano de captura |
 
+**Autoria:** as respostas acima foram elaboradas por Diogo e Ivaldo. Ivaldo enviou a sua parte a Diogo, que a consolidou e a registrou no commit `367000c`; por isso a coluna "Respondido por" mostra só Diogo. Ivaldo ainda deve confirmar, item a item, o que foi proposto em nome dele (B-01, A-07, D-04).
+
 *Ao responder, atualizem esta tabela. As decisões entram em `.paul/PROJECT.md` (Key Decisions) e nos planos das fases.*
 
