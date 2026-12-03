@@ -64,7 +64,7 @@ about: "LibrAI"
 | AC-1: Imagens constroem | Pass | API roda como `uid=10001(librai)`; `/app` só tem `.venv`; sem `especificacoes/`, `app/web` nem caches. Web roda como `node`, com a saída standalone |
 | AC-2: Compose sobe e cria o banco | Pass | `SMOKE OK`: `/healthz` e `/` respondem 200; `user_version=1`, `wal`, 11 tabelas; api `healthy`; `down -v` não deixa volume nem imagem |
 | AC-3: Startup idempotente e com falha clara | Pass | Segunda subida não muda `sqlite_master`. Diretório inexistente ou sem escrita levanta `OperationalError` no lifespan. O caminho vem do ambiente no startup, não no import |
-| AC-4: Publicação só com CI verde | Pass (estático) | 8 testes do YAML. Três defeitos injetados (`&&` → `\|\|`, permissão extra, checkout fora do `head_sha`) fazem o teste falhar. A execução real só acontece no primeiro push com `deploy.yml` |
+| AC-4: Publicação só com CI verde | Pass (estático + real: run 47197719252 publicou `sha-1c9c7bd…` e `latest`) | 8 testes do YAML. Três defeitos injetados (`&&` → `\|\|`, permissão extra, checkout fora do `head_sha`) fazem o teste falhar. A execução real só acontece no primeiro push com `deploy.yml` |
 
 ## Accomplishments
 

@@ -55,7 +55,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - CI local em /mnt/e (NTFS/WSL) leva ~5 min; em disco Linux 35 s
 - Scripts versionados com +x via `git add --chmod=+x` (core.filemode=false)
 - AC-5 do 01-01 validado no GitHub em 03/12: o 1º run (47189717614) falhou em `test_dois_processos…` — bug real: `PRAGMA journal_mode = WAL` em banco novo devolve "database is locked" sem consultar o busy_timeout. Corrigido em `conectar` (`_ativar_wal` repete até o prazo); teste agora com 8 processos; reprodução: 25 falhas em 320 processos antes, 0 depois
-- Fase 1: primeira execução real do deploy.yml no próximo push — conferir as duas imagens e a visibilidade privada (A-03)
+- Fase 1: deploy real validado em 03/12 (run 47197719252): api e web publicadas com `sha-1c9c7bd…` e `latest`, topo conferido. Falta conferir na UI se os pacotes estão privados (A-03): o token local do gh não tem `read:packages`
 - Fase 1: `ci.yml` em actions v4 (Node 20 descontinuado) → atualizar para as versões do deploy
 - Fase 1: actionlint não rodou (docker run negado pela política); YAML coberto só por teste estático
 - check_integrity.sql cobre só posição × resultados; tentativa REPEAT sem bump de version não é detectada (decidir na fase 7)

@@ -3,8 +3,9 @@
 Prática guiada de Libras: um agente conduz a sessão e usa reconhecimento de sinais como ferramenta
 para decidir o que vem depois.
 
-> **Status:** repositório recém-criado. Nenhuma linha de aplicação escrita. Este README existe para
-> receber os artefatos que alimentam o `/paul:init` de cada módulo.
+> **Status:** Fase 1 (Fundação) concluída em 03/12/2026: workspace por módulo, CI que falha quando
+> deve, schema SQLite com as restrições no banco e imagens publicadas no GHCR só com CI verde.
+> Próxima: Fase 2 (tutor no terminal). Roteiro em [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 >
 > **Disciplina:** DINF00071 — Desenvolvimento Dirigido por Especificação com Agentes · CI/UFPB · 2026.2
 
@@ -63,12 +64,14 @@ possível aqui.
 ## Dados e privacidade
 
 O sistema captura **imagem de pessoa**, o que é dado pessoal sensível — potencialmente biométrico.
-Decisões preliminares:
+Decisões da arquitetura (ADR-0002, REQ-11):
 
-- O vídeo da tentativa não é retido por padrão: o que persiste é o resultado, não a imagem.
-- Se a retenção for necessária para o professor revisar, ela é opcional, consentida e com prazo.
-- Imagens nunca em bucket público; acesso por papel e com URL de validade curta.
-- O painel do professor mostra agregado da turma; tentativa individual só com vínculo explícito.
+- A imagem nunca sai do navegador: o MediaPipe extrai os pontos das mãos (`landmarks`) no próprio
+  aparelho, e só esses números vão para a API.
+- Nem imagem nem `landmarks` do aluno são persistidos: o que fica no banco é o resultado da
+  tentativa. A tabela `attempt` não tem coluna onde guardar isso, e um teste garante.
+- A câmera só é pedida depois de consentimento específico, versionado e revogável.
+- O painel do professor mostra agregados da turma, só com 3 alunos ou mais.
 
 **Dados:** gerados pelos usuários. O modelo de reconhecimento entra como dependência externa — e é
 o maior risco técnico do projeto.
@@ -77,31 +80,94 @@ o maior risco técnico do projeto.
 
 ```
 librai/
-├── README.md              # este arquivo — brief do projeto
-├── CONTRATOS.md           # FI-02: módulos, contratos e duplos
-├── modulos/
-│   ├── captura/    .paul/
-│   ├── tutor/      .paul/
-│   ├── catalogo/   .paul/
-│   └── progresso/  .paul/
-└── .gitignore             # .claude/ fora do versionamento
+├── README.md                  # este arquivo — brief do projeto
+├── PERGUNTAS.md               # perguntas da equipe e respostas (decisões de 01/12/2026)
+├── especificacoes/
+│   ├── ACOMODACOES.md         # como as specs foram combinadas e cada mudança no texto
+│   ├── diogo-carvalho/        # arquitetura (C4, ADRs, requisitos, contratos) e telas
+│   └── ivaldo-freire/         # corpus do catálogo (VLibras + Wikcionário)
+├── modulos/                   # um pacote Python por módulo: src/librai_<m>, tests/
+│   ├── captura/
+│   ├── tutor/                 # + corpus do Glossário IFB (Trabalho 2)
+│   ├── catalogo/
+│   └── progresso/
+├── app/
+│   ├── api/                   # FastAPI de composição + SQLite (db/schema.sql) + Dockerfile
+│   └── web/                   # Next.js 15 (saída standalone) + Dockerfile
+├── scripts/                   # ci.sh, smoke_compose.sh, check_integrity.sql
+├── compose.yaml               # web + api + volume librai-data
+├── .github/workflows/         # ci.yml (portão ci-ok) e deploy.yml (GHCR)
+└── .paul/                     # planejamento: projeto, roteiro, estado, planos e sumários
 ```
 
-## Artefatos de entrada do `/paul:init`
+## Como rodar
 
-O init de cada módulo só roda depois que isto estiver no repositório:
+**Requisitos:** [uv](https://docs.astral.sh/uv/) (Python 3.12 é instalado por ele), Node 22 e
+Docker com Compose.
+
+```bash
+uv sync                          # ambiente Python do workspace
+(cd app/web && npm ci)           # dependências do web
+
+bash scripts/ci.sh               # o mesmo portão do CI: ruff, pytest (cobertura >= 80%),
+                                 # openapi.yaml, lint/tipos/build do web
+CI_SKIP_WEB=1 bash scripts/ci.sh # só a parte Python
+```
+
+API e web em modo de desenvolvimento:
+
+```bash
+LIBRAI_DB_PATH=./librai.db uv run uvicorn librai_api.main:app --reload   # http://localhost:8000/healthz
+(cd app/web && npm run dev)                                               # http://localhost:3000
+```
+
+O SQLite roda em WAL e exige um sistema de arquivos com memória compartilhada: no WSL, deixe o
+banco no disco Linux (não em `/mnt/c` ou `/mnt/e`). A API cria o schema ao subir e não sobe se o
+banco não puder ser aberto.
+
+### Com Docker
+
+```bash
+docker compose up -d --build     # api em :8000, web em :3000, banco no volume librai-data
+docker compose down              # mantém o volume; `down -v` apaga os dados
+```
+
+Portas ocupadas? `LIBRAI_API_PORT=18000 LIBRAI_WEB_PORT=13000 docker compose up -d`.
+
+`bash scripts/smoke_compose.sh` sobe tudo num projeto isolado (`librai-smoke`, portas 18000 e
+13000), confere saúde, banco e tabelas, e apaga contêineres, volume e imagens no fim.
+
+### Imagens publicadas
+
+A cada push na `main` com CI verde, o workflow `Deploy` publica o commit que passou no CI:
+
+- `ghcr.io/ddea-ufpb/librai-api` e `ghcr.io/ddea-ufpb/librai-web`
+- tag `sha-<commit>` (imutável; use para identificar a versão demonstrada) e `latest` (só se o
+  commit ainda for o topo da `main`)
+
+As imagens são privadas. Para baixar, faça login com um token que tenha `read:packages`:
+
+```bash
+echo "$TOKEN" | docker login ghcr.io -u <usuario> --password-stdin
+LIBRAI_TAG=sha-<commit> docker compose pull && LIBRAI_TAG=sha-<commit> docker compose up -d
+```
+
+## Artefatos de entrada
 
 - [ ] **FI-01 de cada integrante**, com as seções 7 e 8 escritas no nível do módulo
 - [ ] **CONTRATOS.md** do grupo: os quatro módulos, os contratos entre pares que se tocam e o duplo de cada contrato
 - [ ] **Teste de independência** respondido por cada integrante
-- [ ] **Telas do sistema** (Trabalho 1): no mínimo dez, como mock, descrição detalhada ou desenho
-- [ ] **Artefatos de arquitetura** (Trabalho 1): padrão de especificação escolhido, justificativa e os artefatos produzidos
+- [x] **Telas do sistema** (Trabalho 1): 18 fichas em `especificacoes/diogo-carvalho/telas/`
+- [x] **Artefatos de arquitetura** (Trabalho 1): arc42 enxuto em `especificacoes/diogo-carvalho/arquitetura/`
+
+Os três pendentes têm marco combinado: antes da integração da Fase 3 (PERGUNTAS.md, B-03).
 
 ## Como o trabalho é conduzido
 
-Cada módulo roda o ciclo **Plan → Audit → Apply → Unify**: o plano declara critérios de aceitação
-verificáveis, a auditoria revisa antes de qualquer código, a execução segue o plano aprovado e o
-fechamento compara planejado com entregue.
+O trabalho segue o ciclo **Plan → Apply → Unify** do PAUL, com o estado em [`.paul/`](.paul/): o
+plano declara critérios de aceitação verificáveis, a execução segue o plano aprovado (com revisão
+de código obrigatória antes do fechamento) e o fechamento compara planejado com entregue num
+`SUMMARY.md`. O PAUL foi iniciado na raiz, para o projeto inteiro; as fases seguem por módulo.
 
 A **Fase 1 (Fundação)** é a mesma para todos os projetos da turma: scaffold com CI que falha quando
 deve, banco com as restrições de dados no schema, e deploy que só publica com o CI verde. A
