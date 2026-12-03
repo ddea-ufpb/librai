@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Cancela só em PR; na main cada commit precisa do próprio ci-ok (gatilho do deploy).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Instalar
+        run: uv sync --all-packages --frozen
+      - name: Lint (ruff)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Testes + cobertura de ramos >= 80%
+        run: uv run pytest --cov --cov-branch --cov-report=term-missing --cov-fail-under=80 -q
+
+  spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Instalar
+        run: uv sync --all-packages --frozen
+      - name: Validar openapi.yaml
+        run: uv run openapi-spec-validator especificacoes/diogo-carvalho/arquitetura/contratos/openapi.yaml
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+  # Agregador: único check que o deploy (plano 01-03) e a proteção de branch consultam.
+  ci-ok:
+    if: always()
+    needs: [python, spec, web]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Todos os jobs passaram?
+        run: |
+          echo 'python=${{ needs.python.result }} spec=${{ needs.spec.result }} web=${{ needs.web.result }}'
+          test '${{ needs.python.result }}' = success
+          test '${{ needs.spec.result }}' = success
+          test '${{ needs.web.result }}' = success

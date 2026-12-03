@@ -1,0 +1,60 @@
+[project]
+name = "librai-workspace"
+version = "0.0.0"
+requires-python = ">=3.12,<3.13"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["modulos/*", "app/api"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "httpx>=0.28",
+    "openapi-spec-validator>=0.7",
+    "pyyaml>=6.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [
+    "especificacoes",
+    "modulos/tutor/coletor.py",
+    "modulos/tutor/amostrar.py",
+    "modulos/tutor/validar_gabarito.py",
+    "app/web",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+# Auxiliares de teste importáveis (com importlib, conftest.py não é módulo importável).
+pythonpath = ["app/api/tests/db"]
+# Aviso de terceiros (StarletteDeprecationWarning, subclasse de UserWarning): starlette 1.x
+# depreca httpx no TestClient. Só este aviso é silenciado;
+# qualquer outro aviso vira erro.
+filterwarnings = [
+    "error",
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
+testpaths = [
+    "modulos/captura/tests",
+    "modulos/tutor/tests",
+    "modulos/catalogo/tests",
+    "modulos/progresso/tests",
+    "app/api/tests",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["librai_captura", "librai_tutor", "librai_catalogo", "librai_progresso", "librai_api"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["librai_api", "librai_captura", "librai_catalogo", "librai_progresso", "librai_tutor"]
