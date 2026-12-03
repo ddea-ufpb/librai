@@ -1,0 +1,332 @@
+# Perguntas para planejar as Fases 2 a 7
+
+Para: **Diogo e Ivaldo**. Respondam neste arquivo, no campo **Resposta** de cada item, e façam commit
+no repositório. Onde houver **Padrão**, o planejamento segue com ele se a pergunta ficar sem
+resposta, e a decisão é registrada. Uma resposta curta ("ok, padrão") basta.
+
+Já está decidido e não precisa voltar aqui: as respostas de [`PERGUNTAS.md`](PERGUNTAS.md) (deploy,
+grafo de 5 nós, fronteira captura/tutor, 20 letras do modelo, normalização, espelhamento,
+proporção da câmera, limiar medido em ADR, LLM `none` na Fase 2) e as mudanças registradas em
+[`especificacoes/ACOMODACOES.md`](especificacoes/ACOMODACOES.md).
+
+Situação em 03/12/2026: Fase 1 (Fundação) concluída. CI, schema e imagens no GHCR funcionando.
+Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
+
+---
+
+## G. Gerais (valem para todas as fases)
+
+### G-01 · Calendário
+- **Para:** Diogo e Ivaldo
+- **Pergunta:** quais são as datas que importam até o fim do semestre? Entregas e avaliações da
+  disciplina, a "Semana 8" (experimento com modelo local), a demonstração final e qualquer
+  apresentação parcial. Para cada uma, o que precisa estar funcionando.
+- **Por quê:** sem datas, o roteiro (Fases 2 a 7) não tem como ser cortado ou priorizado.
+- **Resposta:**
+
+### G-02 · Corte do MVP
+- **Contexto:** o risco R-06 diz que as telas do professor e da curadoria podem consumir as 60 h. O
+  inventário marca P01–P04 como pós-MVP, e o mínimo de curadoria seria C01/C02.
+- **Pergunta:** o que é obrigatório para a nota e o que pode ficar para depois? Proposta de ordem:
+  Tutor (2) → Captura (3) → Contas e app do aluno (5) → Catálogo mínimo C01/C02 (4) → Envelope (7)
+  → Professor (6, pós-MVP).
+- **Padrão:** a ordem acima.
+- **Resposta:**
+
+### G-03 · Quem executa cada fase
+- **Pergunta:** os planos de cada fase são executados por quem? (a) um operador conduz todas as
+  fases com o agente e vocês revisam; (b) cada um conduz as fases dos seus módulos (Diogo: tutor e
+  captura; Ivaldo: catálogo e progresso); (c) misto. Quem revisa os PRs de quem?
+- **Por quê:** muda o tamanho dos planos, o fluxo de PR e quem responde às dúvidas durante a
+  execução.
+- **Resposta:**
+
+### G-04 · Proteção da `main` (A-05)
+- **Contexto:** o check `ci-ok` já existe no GitHub, e todos são admin.
+- **Pergunta:** quem ativa a regra (PR + `ci-ok` obrigatórios, sem revisão obrigatória) e quando?
+  Depois de ativada, até as respostas deste arquivo passam a ir por PR.
+- **Padrão:** ativar depois que este arquivo for respondido.
+- **Resposta:**
+
+### G-05 · Visibilidade das imagens (A-03)
+- **Pergunta:** alguém com acesso confere em *github.com/orgs/ddea-ufpb/packages* se `librai-api` e
+  `librai-web` ficaram privados, e dá acesso de leitura ao professor se ele for baixar?
+- **Resposta:**
+
+### G-06 · Envelope por módulo
+- **Contexto:** o README exige que cada módulo entregue sozinho os cinco itens: persistência, API
+  com contrato, componente concorrente, desempenho medido e testes. Para o `tutor` e a `captura`
+  isso está claro (transação de `record_attempt`, pool de reconhecimento, QS-04). Para o `catalogo` e
+  o `progresso`, não.
+- **Pergunta (Ivaldo):** qual é, em cada um dos seus módulos, o componente concorrente e a medida de
+  desempenho? Proposta:
+  - `catalogo`: versão otimista na edição e no status do sinal (REQ-43, `version_conflict`);
+    desempenho = p95 de `get_sign`/`list_signs`.
+  - `progresso`: matrícula idempotente (REQ-36) sob chamadas simultâneas; desempenho = p95 de
+    `list_class_difficulties` com N tentativas.
+- **Padrão:** a proposta acima.
+- **Resposta:**
+
+### G-07 · Testes com pessoas de fora da equipe
+- **Pergunta:** haverá teste com alunos ou professores reais (fora Diogo e Ivaldo) antes do fim do
+  semestre? Se houver, landmarks e uso do sistema são dados pessoais: é preciso termo de
+  consentimento e, talvez, submissão ao comitê de ética. A disciplina já tem orientação para isso?
+- **Padrão:** só a equipe e o professor usam o sistema neste semestre.
+- **Resposta:**
+
+---
+
+## F2. Tutor — primeira fatia (decide_next, grafo, demo no terminal)
+
+### F2-01 · Ordem das 20 letras (`curriculum_order`)
+- **Para:** Diogo
+- **Contexto:** o REQ-13 monta a sessão com os 5 primeiros sinais publicados em `curriculum_order`.
+  O gabarito do Ivaldo dá ordem a sinais lexicais, não a letras.
+- **Pergunta:** qual a ordem das 20 letras (`A B C D E F G I L M N O P Q R S T U V W`)? Alfabética,
+  das mais fáceis para as mais difíceis (por acurácia do modelo ou por forma da mão) ou outra?
+- **Padrão:** alfabética.
+- **Resposta:**
+
+### F2-02 · Toda sessão começa pelas mesmas 5 letras?
+- **Contexto:** pelo REQ-13, a sessão pega sempre os 5 primeiros sinais publicados. Quem já domina A–E
+  nunca chega ao F. Trilhas personalizadas por histórico estão fora de escopo.
+- **Pergunta:** isso é aceitável no MVP? Alternativa simples e determinística: começar pelos 5
+  primeiros sinais que o aluno ainda não tem como `mastered` em nenhuma sessão e, se dominou todos,
+  voltar ao início. Essa alternativa muda o REQ-13.
+- **Padrão:** a alternativa (registrada em ACOMODACOES.md como mudança do REQ-13).
+- **Resposta:**
+
+### F2-03 · Como o `tutor` acessa o banco
+- **Contexto:** o `tutor` é dono de `record_attempt`, mas a conexão e o schema ficam em `app/api`.
+  Se o pacote `librai_tutor` importar `librai_api`, os dois ficam acoplados em ciclo.
+- **Proposta:** o `tutor` declara as operações de que precisa (um repositório como interface), e a
+  API entrega a implementação sobre SQLite. Os testes do `tutor` usam um SQLite temporário com o
+  mesmo `schema.sql`.
+- **Padrão:** a proposta.
+- **Resposta:**
+
+### F2-04 · Revisão dos textos de feedback por alguém fluente em Libras
+- **Contexto:** na C-05, a revisão por pessoa fluente ficou "desejável". O texto de `low_confidence`
+  fala em "as mãos", e o modelo usa uma mão.
+- **Pergunta:** existe alguém (professor, intérprete do LAVID) que possa revisar os 4 textos antes da
+  Fase 5? Ajustar `low_confidence` para "Quase lá — tente de novo com a mão bem no centro do
+  quadro."?
+- **Padrão:** ajustar o texto; sem revisão externa no MVP, registrado como limitação.
+- **Resposta:**
+
+### F2-05 · Meta de cobertura do QS-05
+- **Contexto:** o QS-05 pede cobertura de ramos ≥ 90% em `tutor/` e ≥ 80% no backend. Hoje o CI
+  exige 80% no total.
+- **Pergunta:** o portão de 90% vale só para `modulos/tutor` (medido à parte no CI)?
+- **Padrão:** sim, um segundo limite só para `librai_tutor`.
+- **Resposta:**
+
+---
+
+## F3. Captura (submit_attempt, pool, modelo real)
+
+### F3-01 · Proporção da câmera: qual mecanismo?
+- **Para:** Diogo
+- **Contexto:** a estratégia foi aceita (normalizar em coordenadas proporcionais aos pixels). Falta
+  escolher o mecanismo.
+  1. O cliente envia `frame_width` e `frame_height` em `landmarks` (muda o `openapi.yaml`;
+     funciona em qualquer câmera).
+  2. A captura fixa a proporção (ex.: recorte 4:3 em A02/A03); o payload não muda, mas a tela muda.
+- **Padrão:** opção 1.
+- **Resposta:**
+
+### F3-02 · Duas mãos no quadro: qual erro?
+- **Contexto:** na D-03, duas mãos → pedir nova captura. O contrato não tem um código de erro para
+  isso.
+- **Pergunta:** qual erro novo usar? Proposta: 422 `multiple_hands`, que não conta como tentativa
+  (como `no_hand_detected`).
+- **Padrão:** a proposta (muda `openapi.yaml` e entra em ACOMODACOES.md).
+- **Resposta:**
+
+### F3-03 · Amostras do dataset original nos testes
+- **Contexto:** a C-01 prevê validar o modelo carregando-o e predizendo "uma amostra do dataset
+  original". O `dataset.csv` são landmarks do Diogo, ou seja, dado pessoal dele.
+- **Pergunta:** Diogo autoriza versionar algumas linhas do `dataset.csv` (ex.: 2 por letra, 40 no
+  total) como fixture de teste, sob a licença MIT do original?
+- **Padrão:** sim, 2 por letra, sem nenhum metadado além da letra.
+- **Resposta:**
+
+### F3-04 · Onde fica o modelo e quantos processos
+- **Proposta:**
+  - `modulos/captura/modelos/librai_rf.joblib`, junto com `LICENSE-librai-original` (MIT e
+    copyright);
+  - a API roda com **1** processo uvicorn e o pool usa `RECOGNIZER_WORKERS` processos. Vários
+    workers do uvicorn multiplicariam o pool e a memória (11 MB de modelo por processo).
+- **Padrão:** a proposta.
+- **Resposta:**
+
+### F3-05 · Coleta das fixtures (D-04)
+- **Contexto:** 5 letras × 20 tentativas (5 por mão de cada participante), termos assinados fora do
+  Git.
+- **Perguntas:**
+  1. Quais 5 letras?
+  2. Com qual ferramenta: um script Python reaproveitando o `collect.py` do original (rápido, mas não
+     é o caminho do navegador) ou uma página de coleta no próprio app web (mede o caminho real, mas
+     só existe na Fase 5)?
+  3. Quando? Os termos já foram assinados?
+- **Padrão:** as 5 primeiras de F2-01; página de coleta mínima feita na Fase 3 só para isso;
+  coleta logo depois.
+- **Resposta:**
+
+---
+
+## F4. Catálogo e curadoria
+
+### F4-01 · Referência visual das 20 letras (L-08)
+- **Para:** Ivaldo (com Diogo)
+- **Contexto:** para publicar, o REQ-41 exige `reference_media` com `license` e
+  `consent_confirmed`, e o REQ-44 só aceita `video/mp4` ou `video/webm`. O original usa imagens
+  (`assets/references/A.png`).
+- **Perguntas:**
+  1. A referência de cada letra vem de onde: imagens do original, vídeos novos gravados pela equipe
+     ou outra fonte licenciada?
+  2. Quem aparece nelas, e essa pessoa assina consentimento de uso da imagem?
+  3. Aceitamos `image/png` em `reference_media` (muda REQ-44 e o OpenAPI) ou convertemos as imagens
+     em vídeos curtos?
+- **Padrão:** vídeos curtos gravados por um integrante, com termo assinado; REQ-44 inalterado.
+- **Resposta:**
+
+### F4-02 · Textos obrigatórios de cada letra
+- **Contexto:** para publicar, também é preciso `description_text`, e todo sinal mostra
+  `regional_variant` e `source_credit` (REQ-34, REQ-41).
+- **Perguntas:** quem escreve a descrição de cada letra (forma da mão, orientação da palma)? Qual o
+  valor de `regional_variant` para o alfabeto manual ("Nacional")? Qual o texto de `source_credit`?
+- **Padrão:** Diogo escreve as descrições; `regional_variant = "Nacional"`;
+  `source_credit = "Equipe LibrAI (DINF00071/UFPB)"`.
+- **Resposta:**
+
+### F4-03 · Quem faz a curadoria
+- **Contexto:** o ciclo é `draft → in_review → published`, com `reviewed_by`.
+- **Perguntas:** quem tem papel `admin` na demonstração? A revisão precisa ser de pessoa diferente
+  de quem criou o sinal? Existe alguém fluente em Libras para revisar?
+- **Padrão:** Diogo e Ivaldo como admin; revisor diferente do autor (cada um revisa o do outro).
+- **Resposta:**
+
+### F4-04 · Destino do corpus VLibras e do gabarito no MVP
+- **Contexto:** pela B-04, as glosas lexicais não geram tentativa nem ganham rótulo fictício, e no
+  DDL atual elas não cabem em `sign`. Opções:
+  1. Ficam fora do sistema no MVP: o corpus e o gabarito são entregas do Trabalho da disciplina.
+  2. Nova tabela de material de estudo, só leitura em A07: muda o DDL, o OpenAPI e a tela.
+  3. Página estática gerada do `corpus.jsonl`, fora do banco.
+- **Padrão:** opção 1.
+- **Resposta:**
+
+### F4-05 · Licença dos dados do VLibras
+- **Contexto:** `FONTE.md` diz "licença específica dos dados a verificar". Os dados do Wikcionário
+  são CC BY-SA 4.0.
+- **Pergunta:** alguém confirmou a licença dos dados do VLibras (LAVID/UFPB)? Só importa se o corpus
+  aparecer no sistema (F4-04 opções 2 ou 3).
+- **Resposta:**
+
+### F4-06 · Onde ficam os vídeos enviados
+- **Proposta:** em `/data/media` no volume `librai-data`, servidos pela própria API com
+  autenticação, até 50 MB (REQ-44). Sem serviço de arquivos externo.
+- **Padrão:** a proposta.
+- **Resposta:**
+
+---
+
+## F5. Contas, consentimento e app do aluno
+
+### F5-01 · Câmera no celular exige HTTPS
+- **Contexto:** o navegador só libera a câmera em origem segura (`https` ou `localhost`). Um celular
+  acessando o notebook pela rede (`http://192.168.x.x:3000`) **não** consegue abrir a câmera.
+- **Pergunta:** como a demonstração no celular vai acontecer? (a) certificado local (`mkcert`) e
+  proxy HTTPS no Compose; (b) túnel HTTPS temporário (ex.: Cloudflare Tunnel); (c) demonstração só
+  no desktop.
+- **Padrão:** (a), com o serviço de proxy só para a demonstração.
+- **Resposta:**
+
+### F5-02 · Segredo da sessão
+- **Contexto:** o cookie `librai_session` precisa de uma chave secreta, e o DDL não tem tabela de
+  sessões.
+- **Proposta:** cookie assinado com `LIBRAI_SECRET_KEY` (aleatória, 32+ bytes), lida do ambiente,
+  nunca no repositório nem na imagem. Na demo, ela fica num `.env` local, que o `.dockerignore` já
+  exclui. Trocar a chave desloga todos.
+- **Pergunta:** de acordo? Quem guarda a chave da demonstração?
+- **Padrão:** a proposta; quem roda a demo gera a chave.
+- **Resposta:**
+
+### F5-03 · Texto do termo de consentimento da câmera
+- **Contexto:** o consentimento `camera_processing` é versionado (REQ-08, REQ-12).
+- **Pergunta:** quem escreve o texto da versão 1 do termo? Alguém da UFPB revisa (LGPD)?
+- **Padrão:** a equipe escreve, com base no ADR-0002 (só landmarks, nada salvo); sem revisão
+  jurídica no MVP.
+- **Resposta:**
+
+### F5-04 · Primeiro administrador
+- **Contexto:** o C4 prevê `python -m librai.create_admin` no contêiner `api`.
+- **Pergunta:** os dados (e-mail e senha) vêm de variáveis de ambiente ou de um prompt interativo?
+- **Padrão:** prompt interativo (`docker compose exec api python -m librai_api.create_admin`), sem
+  senha em variável de ambiente.
+- **Resposta:**
+
+### F5-05 · Identidade visual e aparelhos de teste
+- **Perguntas:**
+  1. Há identidade visual a seguir (nome, logo, cores do LAVID/UFPB) ou a interface é criada do
+     zero?
+  2. Quais aparelhos reais servem de teste (modelo do celular "de entrada" do R-02, navegador)?
+  3. Alguém testa com leitor de tela (WCAG 2.2 AA)?
+- **Padrão:** visual próprio e sóbrio; um Android intermediário de um integrante + desktop Chrome;
+  testes automáticos de acessibilidade, sem teste manual com leitor de tela.
+- **Resposta:**
+
+### F5-06 · Next 15 ou Next 16 (revisão prevista na A-08)
+- **Contexto:** a A-08 manteve o Next 15 e marcou a revisão para antes da Fase 5.
+- **Pergunta:** a stack fixada em `metas-e-restricoes.md` pode mudar para Next 16, se a atualização
+  passar no CI?
+- **Padrão:** avaliar no início da Fase 5; mudar só se o build e os testes passarem sem reescrita.
+- **Resposta:**
+
+### F5-07 · Exclusão de conta (L-07)
+- **Contexto:** a proposta provisória é apagar em cascata sessões e tentativas e manter o `consent`
+  por 5 anos. Não há tela para isso.
+- **Pergunta:** fica fora do MVP (só por comando de admin) ou ganha tela?
+- **Padrão:** fora do MVP; comando de admin documentado.
+- **Resposta:**
+
+---
+
+## F6. Progresso e painel do professor (pós-MVP)
+
+### F6-01 · Entra no semestre?
+- **Pergunta:** P01–P04 (turmas, alunos, desempenho, dificuldades) entram na demonstração final? Se
+  entrarem, o professor da disciplina faz o papel de professor numa turma de teste?
+- **Padrão:** só se sobrar tempo após a Fase 7; senão, documentado como pós-MVP.
+- **Resposta:**
+
+---
+
+## F7. Envelope medido (QS-01 a QS-04)
+
+### F7-01 · Onde as medições rodam e onde ficam os resultados
+- **Contexto:** QS-01 (100 interrupções com `kill -9`), QS-02 (Schemathesis nas 34 operações),
+  QS-03 (500 execuções concorrentes) e QS-04 (Locust, 10 sessões) são lentos demais para todo push.
+- **Proposta:** scripts em `scripts/medicoes/`, rodados sob demanda na máquina de referência (D-06);
+  resultados versionados em `medicoes/AAAA-MM-DD/` com ambiente e commit. O CI roda só versões
+  curtas (ex.: 10 interrupções, 50 execuções).
+- **Padrão:** a proposta.
+- **Resposta:**
+
+### F7-02 · Segunda consulta do `check_integrity.sql`
+- **Contexto:** hoje o script detecta só posição × resultados (QS-01). Uma tentativa `REPEAT` gravada
+  sem incremento de `version` passa despercebida.
+- **Pergunta:** o QS-01 ganha uma segunda consulta para isso?
+- **Padrão:** sim.
+- **Resposta:**
+
+---
+
+## Registro de respostas
+
+| Id | Respondido por | Data | Decisão resumida | Vira |
+|---|---|---|---|---|
+| | | | | |
+
+*Ao responder, atualizem esta tabela. As decisões entram em `.paul/PROJECT.md` e nos planos das
+fases; mudanças no texto das specs entram em `especificacoes/ACOMODACOES.md`.*

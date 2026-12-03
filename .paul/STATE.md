@@ -68,6 +68,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
   - Glosas lexicais: estratégia aceita (fora do banco no MVP; decidir A07 no plano da Fase 4)
   - Espelhamento: estratégia aceita (`x → 1 − x` em todo quadro); validar com fixtures na Fase 3
 
+- `PERGUNTAS-FASES.md` publicado em 03/12 (G-01..07, F2-01..05, F3-01..05, F4-01..06, F5-01..07, F6-01, F7-01..02): respostas alimentam o planejamento das Fases 2 a 7; F2-* antes de planejar a Fase 2
+
 ### Blockers/Concerns
 - None (vocabulário alinhado por B-04: só as 20 letras do RF na prática)
 
