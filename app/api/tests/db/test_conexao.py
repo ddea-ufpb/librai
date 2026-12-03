@@ -1,6 +1,7 @@
 """AC-2: conexão configurada (ADR-0005) e schema idempotente."""
 
 import multiprocessing
+import sqlite3
 from contextlib import closing
 
 import pytest
@@ -74,12 +75,12 @@ def test_aplicar_duas_vezes_nao_muda_nada(tmp_path):
         assert [tuple(x) for x in conn.execute(consulta)] == antes
 
 
-def test_dois_processos_criando_o_schema_ao_mesmo_tempo(tmp_path):
+def test_varios_processos_abrindo_banco_novo_ao_mesmo_tempo(tmp_path):
     caminho = str(tmp_path / "x.db")
     contexto = multiprocessing.get_context("spawn")
     fila = contexto.Queue()
     processos = [
-        contexto.Process(target=aplicar_schema_em_processo, args=(caminho, fila)) for _ in range(4)
+        contexto.Process(target=aplicar_schema_em_processo, args=(caminho, fila)) for _ in range(8)
     ]
     for p in processos:
         p.start()
@@ -135,3 +136,45 @@ def test_falha_no_meio_nao_deixa_schema_parcial(tmp_path, monkeypatch):
         assert not conn.in_transaction
         assert _nomes(conn, "table") == set()
         assert _versao(conn) == 0
+
+
+class _ConexaoFalsa:
+    """Simula a troca de journal_mode falhando antes de conseguir o lock."""
+
+    def __init__(self, erros):
+        self.erros = list(erros)
+        self.chamadas = 0
+
+    def execute(self, _sql):
+        self.chamadas += 1
+        if self.erros:
+            raise self.erros.pop(0)
+        return self
+
+    def fetchone(self):
+        return ("wal",)
+
+
+def test_ativar_wal_repete_enquanto_o_banco_esta_travado(monkeypatch):
+    monkeypatch.setattr(conexao.time, "sleep", lambda _s: None)
+    travado = sqlite3.OperationalError("database is locked")
+    conn = _ConexaoFalsa([travado, travado])
+    assert conexao._ativar_wal(conn) == "wal"
+    assert conn.chamadas == 3
+
+
+def test_ativar_wal_nao_repete_outro_erro():
+    conn = _ConexaoFalsa([sqlite3.OperationalError("disk I/O error")])
+    with pytest.raises(sqlite3.OperationalError, match="disk I/O"):
+        conexao._ativar_wal(conn)
+    assert conn.chamadas == 1
+
+
+def test_ativar_wal_desiste_no_prazo_do_busy_timeout(monkeypatch):
+    relogio = iter(range(0, 100))
+    monkeypatch.setattr(conexao.time, "monotonic", lambda: next(relogio))
+    monkeypatch.setattr(conexao.time, "sleep", lambda _s: None)
+    conn = _ConexaoFalsa([sqlite3.OperationalError("database is locked")] * 50)
+    with pytest.raises(sqlite3.OperationalError, match="locked"):
+        conexao._ativar_wal(conn)
+    assert conn.chamadas < 50

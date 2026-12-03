@@ -11,6 +11,7 @@ Versões intermediárias exigirão migrações próprias (não o DDL completo) q
 """
 
 import sqlite3
+import time
 from importlib.resources import files
 from pathlib import Path
 
@@ -31,7 +32,7 @@ def conectar(caminho: str | Path) -> sqlite3.Connection:
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys = ON")
         conn.execute(f"PRAGMA busy_timeout = {BUSY_TIMEOUT_MS}")
-        modo = conn.execute("PRAGMA journal_mode = WAL").fetchone()[0]
+        modo = _ativar_wal(conn)
         if str(modo).lower() != "wal":
             # SQLite mantém o modo anterior sem erro quando não consegue usar WAL
             # (":memory:", sistema de arquivos sem memória compartilhada).
@@ -40,6 +41,26 @@ def conectar(caminho: str | Path) -> sqlite3.Connection:
         conn.close()
         raise
     return conn
+
+
+def _ativar_wal(conn: sqlite3.Connection) -> str:
+    """Coloca o banco em WAL, repetindo enquanto outro processo segura o lock.
+
+    A troca de ``journal_mode`` exige lock exclusivo e o SQLite devolve "database is locked"
+    sem consultar o ``busy_timeout``. Isso acontece quando vários processos abrem ao mesmo
+    tempo um banco novo. O WAL é persistente no arquivo: depois que um processo troca, os
+    outros já encontram ``wal`` e não disputam mais.
+    """
+    prazo = time.monotonic() + BUSY_TIMEOUT_MS / 1000
+    espera = 0.005
+    while True:
+        try:
+            return conn.execute("PRAGMA journal_mode = WAL").fetchone()[0]
+        except sqlite3.OperationalError as erro:
+            if "locked" not in str(erro) or time.monotonic() + espera > prazo:
+                raise
+            time.sleep(espera)
+            espera = min(espera * 2, 0.1)
 
 
 def _ddl_sem_pragmas_da_conexao(schema: str) -> str:
