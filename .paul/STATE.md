@@ -11,26 +11,26 @@ about: "LibrAI"
 See: .paul/PROJECT.md (updated 2026-12-03)
 
 **Core value:** Estudante de Libras pratica sozinho e sabe na hora se executou o sinal certo, com um agente que decide repetir ou avançar sem nunca dizer "errado" a quem acertou.
-**Current focus:** v0.1 · Fase 1 Fundação · próximo: plano 01-03 (Docker Compose + GHCR)
+**Current focus:** v0.1 · Fase 2 Tutor — primeira fatia (decide_next + grafo, terminal)
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 1 of 7 (Fundação) — In progress
-Plan: 01-03 created, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-03 — Respostas de PERGUNTAS.md incorporadas (PROJECT, ROADMAP, 01-03-PLAN)
+Phase: 2 of 7 (Tutor — primeira fatia) — Not started
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-03 — Fase 1 completa (01-03 unificado), transição para a Fase 2
 
 Progress:
-- Milestone: [█░░░░░░░░░] 10%
-- Phase 1: [██████░░░░] 67%
+- Milestone: [█░░░░░░░░░] 14% (1 de 7 fases)
+- Phase 2: [░░░░░░░░░░] 0%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ○        ○        ○     [Fase 2: pronto para planejar]
 ```
 
 ## Accumulated Context
@@ -45,6 +45,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Banco: `conectar` exige WAL; `aplicar_schema` versiona por user_version sob BEGIN IMMEDIATE
 - Pytest com filterwarnings=error; só a depreciação httpx do starlette é ignorada
 - ADR-0001..0008 valem como decisões fechadas; ADR-0008 é exceção explícita à AC-2 do FI-01
+- Fase 1: API aplica o schema no startup; deploy via workflow_run com head_sha; `latest` só no topo da main; portas do host configuráveis
 - Respostas de PERGUNTAS.md (Diogo e Ivaldo; commit de Diogo, 01/12) viraram Key Decisions no PROJECT.md; 01-03 ganhou `permissions: {}` no workflow e permissões só no job (A-02)
 
 ### Deferred Issues
@@ -52,8 +53,11 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Lacunas abertas: L-02, L-03, L-04, L-06, L-07, L-08 (L-01 fechada por C-03)
 - npm audit: postcss vulnerável via next 15 (1 moderada, 1 alta); risco aceito (A-08), reavaliar antes da Fase 5
 - CI local em /mnt/e (NTFS/WSL) leva ~5 min; em disco Linux 35 s
-- `scripts/ci.sh`: gravar +x no primeiro commit (`git add --chmod=+x`); core.filemode=false
+- Scripts versionados com +x via `git add --chmod=+x` (core.filemode=false)
 - AC-5 do 01-01 validado no GitHub em 03/12: o 1º run (47189717614) falhou em `test_dois_processos…` — bug real: `PRAGMA journal_mode = WAL` em banco novo devolve "database is locked" sem consultar o busy_timeout. Corrigido em `conectar` (`_ativar_wal` repete até o prazo); teste agora com 8 processos; reprodução: 25 falhas em 320 processos antes, 0 depois
+- Fase 1: primeira execução real do deploy.yml no próximo push — conferir as duas imagens e a visibilidade privada (A-03)
+- Fase 1: `ci.yml` em actions v4 (Node 20 descontinuado) → atualizar para as versões do deploy
+- Fase 1: actionlint não rodou (docker run negado pela política); YAML coberto só por teste estático
 - check_integrity.sql cobre só posição × resultados; tentativa REPEAT sem bump de version não é detectada (decidir na fase 7)
 - sqlite3 CLI ausente na máquina: uso documentado do check_integrity não exercitado
 
@@ -70,9 +74,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-03
-Stopped at: Respostas incorporadas; plan 01-03 ajustado, aguardando aprovação
-Next action: Review and approve plan, then run /paul:apply .paul/phases/01-fundacao/01-03-PLAN.md
-Resume file: .paul/phases/01-fundacao/01-03-PLAN.md
+Stopped at: Fase 1 completa, pronta para planejar a Fase 2
+Next action: /paul:plan (Fase 2 — Tutor)
+Resume file: .paul/ROADMAP.md
 
 ---
 *STATE.md — Updated after every significant action*

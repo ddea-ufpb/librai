@@ -1,0 +1,35 @@
+# LibrAI em um host: web + api (com o SQLite no volume librai-data). Sem GPU, sem broker.
+# Portas no host configuráveis: LIBRAI_API_PORT (8000) e LIBRAI_WEB_PORT (3000).
+# Imagens publicadas: LIBRAI_TAG=sha-<commit> docker compose pull && docker compose up -d
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: app/api/Dockerfile
+    image: ghcr.io/ddea-ufpb/librai-api:${LIBRAI_TAG:-local}
+    environment:
+      LIBRAI_DB_PATH: /data/librai.db
+    # Volume nomeado: o Docker cria /data com o dono da imagem (uid 10001). Se trocar por bind
+    # mount (./data:/data), o diretório do host precisa pertencer ao uid 10001, senão a API não
+    # consegue criar o SQLite e não sobe.
+    volumes:
+      - librai-data:/data
+    ports:
+      - "${LIBRAI_API_PORT:-8000}:8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: app/web/Dockerfile
+    image: ghcr.io/ddea-ufpb/librai-web:${LIBRAI_TAG:-local}
+    ports:
+      - "${LIBRAI_WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  librai-data:

@@ -22,7 +22,7 @@ Estudante de Libras pratica sozinho e sabe na hora se executou o sinal certo, co
 |-----------|-------|
 | Type | Application |
 | Version | 0.0.0 |
-| Status | Initializing — especificação pronta, nenhuma linha de aplicação |
+| Status | Fase 1 (Fundação) completa — próximo: Fase 2 (Tutor) |
 | Last Updated | 2026-12-03 |
 
 ## Fontes da especificação (leitura obrigatória antes de planejar)
@@ -61,14 +61,16 @@ Estudante de Libras pratica sozinho e sabe na hora se executou o sinal certo, co
 **Contrato principal entre módulos:** o resultado da tentativa — sinal esperado, rótulo reconhecido e confiança. O tutor decide a partir disso e nunca a partir do vídeo.
 
 ### Validated (Shipped)
-None yet.
+- ✓ Workspace uv com um pacote por módulo + API de composição + web, CI que falha quando deve (`ci-ok`) — Fase 1
+- ✓ Schema SQLite igual ao DDL da spec, em WAL, com as invariantes do ADR-0003 e do REQ-11 recusadas pelo banco — Fase 1
+- ✓ Docker Compose (`web`, `api`, `librai-data`) e publicação no GHCR só com CI verde — Fase 1
 
 ### Active (In Progress)
 None yet.
 
 ### Planned (Next)
-- Fase 1 (Fundação), igual para toda a turma: scaffold com CI que falha quando deve, banco com as restrições de dados no schema, deploy que só publica com CI verde
-- Fases seguintes por módulo — a definir em `/paul:plan`
+- Fase 2 (Tutor): `decide_next` + grafo de 5 nós no terminal com `FakeRecognizer`
+- Fases 3 a 7 conforme ROADMAP.md
 
 ### Out of Scope
 - Tradução Libras ↔ português e reconhecimento de Libras contínua — problema de pesquisa
@@ -133,6 +135,8 @@ None yet.
 | Init PAUL na raiz (projeto inteiro), não por módulo | Escolha do usuário no init | 2026-11-30 | Active |
 | Layout híbrido: pacote por módulo em `modulos/<m>/` + API FastAPI e SQLite únicos em `app/api` | Respeita a independência do README e o C4/ADR-0005 | 2026-11-30 | Active |
 | Deploy = imagens no GHCR publicadas só com CI verde | Sem servidor para manter na Fase 1 | 2026-11-30 | Active |
+| Deploy por `workflow_run` do CI com checkout do `head_sha`; `latest` só avança no topo da `main` | Publica exatamente o que passou; re-run de commit antigo não regride `latest` | 2026-12-03 | Active |
+| API aplica o schema no startup (lifespan) e não sobe sem banco; sem conexão global | Nunca "saudável" sem banco | 2026-12-03 | Active |
 | Imagens GHCR privadas; `sha-<commit>` + `latest`; sem servidor, demo local com Compose; sem limpeza automática (A-03/04/06/09) | Respostas de Diogo e Ivaldo | 2026-12-01 | Active |
 | PR + `ci-ok` obrigatórios na `main`, sem revisão; ativar após a 1ª execução do CI (A-05) | Proposta aceita; ação do admin | 2026-12-01 | Active (todos são admin) |
 | Next 15 mantido; avisos do `npm audit` revistos antes da Fase 5 (A-08) | Stack fixada | 2026-12-01 | Active |
@@ -192,7 +196,7 @@ None yet.
 | Auth | Argon2id | lockout de 5 falhas / 15 min |
 | LLM | configurável (none/local/api) | só redige o feedback; `none` até a Semana 8 |
 | Testes | pytest, pytest-cov, Schemathesis, Locust, Playwright (opcional) | `FakeRecognizer`, LLM desligado |
-| Deploy | Docker Compose | um host, sem GPU |
+| Deploy | Docker Compose + GHCR | um host, sem GPU; imagens `librai-{api,web}:sha-<commit>` |
 
 ## Specialized Flows
 
@@ -213,4 +217,5 @@ Quick Reference:
 
 ---
 *Created: 2026-11-30*
+*Last updated: 2026-12-03 after Phase 1*
 *PROJECT.md — Updated when requirements or context change*

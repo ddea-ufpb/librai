@@ -1,0 +1,23 @@
+# Build context = raiz do repositório para api e web. Nada de dados, specs nem caches.
+.git
+.github
+.paul
+.serena
+.claude
+especificacoes
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/tsconfig.tsbuildinfo
+.coverage
+htmlcov
+modulos/tutor/bruto
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/.env
+**/.env.*
+!**/.env.example

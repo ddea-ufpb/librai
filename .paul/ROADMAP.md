@@ -14,13 +14,13 @@ Prática guiada de Libras com agente tutor: o navegador extrai landmarks, o reco
 
 **v0.1 Initial Release** (v0.1.0)
 Status: In progress
-Phases: 0 of 7 complete
+Phases: 1 of 7 complete
 
 ## Phases
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 1 | Fundação (scaffold, CI, schema, deploy) | 2/3 | In progress | - |
+| 1 | Fundação (scaffold, CI, schema, deploy) | 3/3 | ✅ Complete | 2026-12-03 |
 | 2 | Tutor — primeira fatia (decide_next + grafo, terminal) | TBD | Not started | - |
 | 3 | Captura — submit_attempt, idempotência, pool | TBD | Not started | - |
 | 4 | Catálogo — curadoria e curriculum_order | TBD | Not started | - |
@@ -47,7 +47,7 @@ Fases 2 a 7 são provisórias; o detalhe vem quando cada uma for planejada.
 **Plans:**
 - [x] 01-01: Scaffold do workspace + CI que falha quando deve
 - [x] 01-02: Schema SQLite com todas as restrições + testes de invariantes
-- [ ] 01-03: Docker Compose + publicação no GHCR só com CI verde
+- [x] 01-03: Docker Compose + publicação no GHCR só com CI verde
 
 ### Phase 2: Tutor — primeira fatia
 
