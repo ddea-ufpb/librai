@@ -22,7 +22,9 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   disciplina, a "Semana 8" (experimento com modelo local), a demonstração final e qualquer
   apresentação parcial. Para cada uma, o que precisa estar funcionando.
 - **Por quê:** sem datas, o roteiro (Fases 2 a 7) não tem como ser cortado ou priorizado.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Não há data fixada para nenhuma entrega, avaliação ou
+  demonstração. O planejamento tem liberdade para definir o ritmo e a ordem das fases; se a
+  disciplina divulgar alguma data, ela é registrada aqui e o roteiro é revisto.
 
 ### G-02 · Corte do MVP
 - **Contexto:** o risco R-06 diz que as telas do professor e da curadoria podem consumir as 60 h. O
@@ -31,7 +33,9 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   Tutor (2) → Captura (3) → Contas e app do aluno (5) → Catálogo mínimo C01/C02 (4) → Envelope (7)
   → Professor (6, pós-MVP).
 - **Padrão:** a ordem acima.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) De acordo com a proposta, sem mudanças: Tutor (2) → Captura (3)
+  → Contas e app do aluno (5) → Catálogo mínimo C01/C02 (4) → Envelope (7) → Professor (6,
+  pós-MVP).
 
 ### G-03 · Quem executa cada fase
 - **Pergunta:** os planos de cada fase são executados por quem? (a) um operador conduz todas as
@@ -39,19 +43,22 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   captura; Ivaldo: catálogo e progresso); (c) misto. Quem revisa os PRs de quem?
 - **Por quê:** muda o tamanho dos planos, o fluxo de PR e quem responde às dúvidas durante a
   execução.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Opção (c), misto. Quem revisa os PRs de quem ainda não foi
+  definido.
 
 ### G-04 · Proteção da `main` (A-05)
 - **Contexto:** o check `ci-ok` já existe no GitHub, e todos são admin.
 - **Pergunta:** quem ativa a regra (PR + `ci-ok` obrigatórios, sem revisão obrigatória) e quando?
   Depois de ativada, até as respostas deste arquivo passam a ir por PR.
 - **Padrão:** ativar depois que este arquivo for respondido.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Não precisa ser uma pessoa específica: qualquer um dos
+  administradores pode ativar a regra.
 
 ### G-05 · Visibilidade das imagens (A-03)
 - **Pergunta:** alguém com acesso confere em *github.com/orgs/ddea-ufpb/packages* se `librai-api` e
   `librai-web` ficaram privados, e dá acesso de leitura ao professor se ele for baixar?
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Eu, Diogo, faço a conferência e dou o acesso de leitura ao
+  professor, se ele for baixar as imagens.
 
 ### G-06 · Envelope por módulo
 - **Contexto:** o README exige que cada módulo entregue sozinho os cinco itens: persistência, API
@@ -72,7 +79,8 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   semestre? Se houver, landmarks e uso do sistema são dados pessoais: é preciso termo de
   consentimento e, talvez, submissão ao comitê de ética. A disciplina já tem orientação para isso?
 - **Padrão:** só a equipe e o professor usam o sistema neste semestre.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Não haverá teste com pessoas de fora da equipe neste semestre.
+  Vale o padrão: só a equipe e o professor usam o sistema.
 
 ---
 
@@ -85,7 +93,7 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 - **Pergunta:** qual a ordem das 20 letras (`A B C D E F G I L M N O P Q R S T U V W`)? Alfabética,
   das mais fáceis para as mais difíceis (por acurácia do modelo ou por forma da mão) ou outra?
 - **Padrão:** alfabética.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: ordem alfabética.
 
 ### F2-02 · Toda sessão começa pelas mesmas 5 letras?
 - **Contexto:** pelo REQ-13, a sessão pega sempre os 5 primeiros sinais publicados. Quem já domina A–E
@@ -94,7 +102,9 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   primeiros sinais que o aluno ainda não tem como `mastered` em nenhuma sessão e, se dominou todos,
   voltar ao início. Essa alternativa muda o REQ-13.
 - **Padrão:** a alternativa (registrada em ACOMODACOES.md como mudança do REQ-13).
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: a sessão começa pelos 5 primeiros sinais que o
+  aluno ainda não domina e volta ao início quando dominar todos. A mudança do REQ-13 vai para
+  ACOMODACOES.md.
 
 ### F2-03 · Como o `tutor` acessa o banco
 - **Contexto:** o `tutor` é dono de `record_attempt`, mas a conexão e o schema ficam em `app/api`.
@@ -103,7 +113,8 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   API entrega a implementação sobre SQLite. Os testes do `tutor` usam um SQLite temporário com o
   mesmo `schema.sql`.
 - **Padrão:** a proposta.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: o `tutor` declara o repositório como interface e a
+  API entrega a implementação sobre SQLite.
 
 ### F2-04 · Revisão dos textos de feedback por alguém fluente em Libras
 - **Contexto:** na C-05, a revisão por pessoa fluente ficou "desejável". O texto de `low_confidence`
@@ -112,14 +123,16 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   Fase 5? Ajustar `low_confidence` para "Quase lá — tente de novo com a mão bem no centro do
   quadro."?
 - **Padrão:** ajustar o texto; sem revisão externa no MVP, registrado como limitação.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: ajustar o texto de `low_confidence` para a versão
+  proposta; sem revisão externa no MVP, registrado como limitação.
 
 ### F2-05 · Meta de cobertura do QS-05
 - **Contexto:** o QS-05 pede cobertura de ramos ≥ 90% em `tutor/` e ≥ 80% no backend. Hoje o CI
   exige 80% no total.
 - **Pergunta:** o portão de 90% vale só para `modulos/tutor` (medido à parte no CI)?
 - **Padrão:** sim, um segundo limite só para `librai_tutor`.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: um segundo limite de 90% só para `librai_tutor`,
+  medido à parte no CI.
 
 ---
 
@@ -133,7 +146,8 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
      funciona em qualquer câmera).
   2. A captura fixa a proporção (ex.: recorte 4:3 em A02/A03); o payload não muda, mas a tela muda.
 - **Padrão:** opção 1.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: opção 1, o cliente envia `frame_width` e
+  `frame_height` em `landmarks`.
 
 ### F3-02 · Duas mãos no quadro: qual erro?
 - **Contexto:** na D-03, duas mãos → pedir nova captura. O contrato não tem um código de erro para
@@ -141,7 +155,8 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 - **Pergunta:** qual erro novo usar? Proposta: 422 `multiple_hands`, que não conta como tentativa
   (como `no_hand_detected`).
 - **Padrão:** a proposta (muda `openapi.yaml` e entra em ACOMODACOES.md).
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: 422 `multiple_hands`, que não conta como
+  tentativa.
 
 ### F3-03 · Amostras do dataset original nos testes
 - **Contexto:** a C-01 prevê validar o modelo carregando-o e predizendo "uma amostra do dataset
@@ -149,7 +164,8 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 - **Pergunta:** Diogo autoriza versionar algumas linhas do `dataset.csv` (ex.: 2 por letra, 40 no
   total) como fixture de teste, sob a licença MIT do original?
 - **Padrão:** sim, 2 por letra, sem nenhum metadado além da letra.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: autorizo versionar 2 linhas por letra (40 no
+  total) do `dataset.csv` como fixture de teste, sem nenhum metadado além da letra.
 
 ### F3-04 · Onde fica o modelo e quantos processos
 - **Proposta:**
@@ -158,7 +174,8 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   - a API roda com **1** processo uvicorn e o pool usa `RECOGNIZER_WORKERS` processos. Vários
     workers do uvicorn multiplicariam o pool e a memória (11 MB de modelo por processo).
 - **Padrão:** a proposta.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: modelo em `modulos/captura/modelos/` com a licença
+  do original; 1 processo uvicorn e pool de `RECOGNIZER_WORKERS` processos.
 
 ### F3-05 · Coleta das fixtures (D-04)
 - **Contexto:** 5 letras × 20 tentativas (5 por mão de cada participante), termos assinados fora do
@@ -171,7 +188,9 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   3. Quando? Os termos já foram assinados?
 - **Padrão:** as 5 primeiras de F2-01; página de coleta mínima feita na Fase 3 só para isso;
   coleta logo depois.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: as 5 primeiras letras de F2-01 (A, B, C, D, E);
+  página de coleta mínima feita na Fase 3 só para isso; coleta logo depois. Se os termos já foram
+  assinados: não informado.
 
 ---
 
@@ -240,7 +259,8 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   proxy HTTPS no Compose; (b) túnel HTTPS temporário (ex.: Cloudflare Tunnel); (c) demonstração só
   no desktop.
 - **Padrão:** (a), com o serviço de proxy só para a demonstração.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: (a), certificado local e proxy HTTPS no Compose,
+  só para a demonstração.
 
 ### F5-02 · Segredo da sessão
 - **Contexto:** o cookie `librai_session` precisa de uma chave secreta, e o DDL não tem tabela de
@@ -250,21 +270,24 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   exclui. Trocar a chave desloga todos.
 - **Pergunta:** de acordo? Quem guarda a chave da demonstração?
 - **Padrão:** a proposta; quem roda a demo gera a chave.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: de acordo com a proposta; quem roda a demo gera a
+  chave.
 
 ### F5-03 · Texto do termo de consentimento da câmera
 - **Contexto:** o consentimento `camera_processing` é versionado (REQ-08, REQ-12).
 - **Pergunta:** quem escreve o texto da versão 1 do termo? Alguém da UFPB revisa (LGPD)?
 - **Padrão:** a equipe escreve, com base no ADR-0002 (só landmarks, nada salvo); sem revisão
   jurídica no MVP.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: a equipe escreve o texto com base no ADR-0002; sem
+  revisão jurídica no MVP.
 
 ### F5-04 · Primeiro administrador
 - **Contexto:** o C4 prevê `python -m librai.create_admin` no contêiner `api`.
 - **Pergunta:** os dados (e-mail e senha) vêm de variáveis de ambiente ou de um prompt interativo?
 - **Padrão:** prompt interativo (`docker compose exec api python -m librai_api.create_admin`), sem
   senha em variável de ambiente.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: prompt interativo, sem senha em variável de
+  ambiente.
 
 ### F5-05 · Identidade visual e aparelhos de teste
 - **Perguntas:**
@@ -274,21 +297,24 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   3. Alguém testa com leitor de tela (WCAG 2.2 AA)?
 - **Padrão:** visual próprio e sóbrio; um Android intermediário de um integrante + desktop Chrome;
   testes automáticos de acessibilidade, sem teste manual com leitor de tela.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: visual próprio e sóbrio; um Android intermediário
+  de um integrante + desktop Chrome; testes automáticos de acessibilidade, sem teste manual com
+  leitor de tela.
 
 ### F5-06 · Next 15 ou Next 16 (revisão prevista na A-08)
 - **Contexto:** a A-08 manteve o Next 15 e marcou a revisão para antes da Fase 5.
 - **Pergunta:** a stack fixada em `metas-e-restricoes.md` pode mudar para Next 16, se a atualização
   passar no CI?
 - **Padrão:** avaliar no início da Fase 5; mudar só se o build e os testes passarem sem reescrita.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: avaliar no início da Fase 5 e mudar só se o build e
+  os testes passarem sem reescrita.
 
 ### F5-07 · Exclusão de conta (L-07)
 - **Contexto:** a proposta provisória é apagar em cascata sessões e tentativas e manter o `consent`
   por 5 anos. Não há tela para isso.
 - **Pergunta:** fica fora do MVP (só por comando de admin) ou ganha tela?
 - **Padrão:** fora do MVP; comando de admin documentado.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: fora do MVP, com comando de admin documentado.
 
 ---
 
@@ -311,14 +337,15 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   resultados versionados em `medicoes/AAAA-MM-DD/` com ambiente e commit. O CI roda só versões
   curtas (ex.: 10 interrupções, 50 execuções).
 - **Padrão:** a proposta.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: scripts em `scripts/medicoes/`, rodados sob
+  demanda, com resultados versionados em `medicoes/AAAA-MM-DD/`; o CI roda só versões curtas.
 
 ### F7-02 · Segunda consulta do `check_integrity.sql`
 - **Contexto:** hoje o script detecta só posição × resultados (QS-01). Uma tentativa `REPEAT` gravada
   sem incremento de `version` passa despercebida.
 - **Pergunta:** o QS-01 ganha uma segunda consulta para isso?
 - **Padrão:** sim.
-- **Resposta:**
+- **Resposta:** (Diogo, 08/12/2026) Ok, padrão: sim, o QS-01 ganha a segunda consulta.
 
 ---
 
@@ -326,7 +353,31 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 
 | Id | Respondido por | Data | Decisão resumida | Vira |
 |---|---|---|---|---|
-| | | | | |
+| G-01 | Diogo | 08/12/2026 | Sem datas fixadas; o planejamento define o ritmo | Planos das fases |
+| G-02 | Diogo | 08/12/2026 | Ordem proposta aceita: 2 → 3 → 5 → 4 → 7 → 6 (pós-MVP) | `.paul/ROADMAP.md` |
+| G-03 | Diogo | 08/12/2026 | Execução mista; revisão de PRs a definir | `.paul/PROJECT.md` |
+| G-04 | Diogo | 08/12/2026 | Qualquer administrador ativa a proteção da `main` | `.paul/PROJECT.md` |
+| G-05 | Diogo | 08/12/2026 | Diogo confere a visibilidade e dá acesso ao professor | `.paul/STATE.md` (pendência A-03) |
+| G-07 | Diogo | 08/12/2026 | Sem testes com pessoas de fora da equipe | `.paul/PROJECT.md` |
+| F2-01 | Diogo | 08/12/2026 | Padrão: ordem alfabética das 20 letras | Plano da Fase 2 |
+| F2-02 | Diogo | 08/12/2026 | Padrão: sessão começa pelos 5 primeiros sinais não dominados | `ACOMODACOES.md` (REQ-13) |
+| F2-03 | Diogo | 08/12/2026 | Padrão: repositório como interface no `tutor`, implementação na API | Plano da Fase 2 |
+| F2-04 | Diogo | 08/12/2026 | Padrão: novo texto de `low_confidence`; sem revisão externa | Plano da Fase 2; limitação registrada |
+| F2-05 | Diogo | 08/12/2026 | Padrão: limite de 90% só para `librai_tutor` | CI (plano da Fase 2) |
+| F3-01 | Diogo | 08/12/2026 | Padrão: `frame_width`/`frame_height` no payload | `openapi.yaml`; `ACOMODACOES.md` |
+| F3-02 | Diogo | 08/12/2026 | Padrão: 422 `multiple_hands`, não conta como tentativa | `openapi.yaml`; `ACOMODACOES.md` |
+| F3-03 | Diogo | 08/12/2026 | Padrão: autorizadas 2 linhas por letra do `dataset.csv` como fixture | Plano da Fase 3 |
+| F3-04 | Diogo | 08/12/2026 | Padrão: modelo em `modulos/captura/modelos/`; 1 uvicorn + pool | Plano da Fase 3 |
+| F3-05 | Diogo | 08/12/2026 | Padrão: letras A–E; página de coleta na Fase 3; termos: não informado | Plano da Fase 3 |
+| F5-01 | Diogo | 08/12/2026 | Padrão: certificado local + proxy HTTPS no Compose para a demo | Plano da Fase 5 |
+| F5-02 | Diogo | 08/12/2026 | Padrão: cookie assinado com `LIBRAI_SECRET_KEY`; quem roda a demo gera a chave | Plano da Fase 5 |
+| F5-03 | Diogo | 08/12/2026 | Padrão: a equipe escreve o termo; sem revisão jurídica | Plano da Fase 5; limitação registrada |
+| F5-04 | Diogo | 08/12/2026 | Padrão: `create_admin` por prompt interativo | Plano da Fase 5 |
+| F5-05 | Diogo | 08/12/2026 | Padrão: visual próprio; Android intermediário + Chrome; acessibilidade automática | Plano da Fase 5 |
+| F5-06 | Diogo | 08/12/2026 | Padrão: avaliar o Next 16 no início da Fase 5 | Plano da Fase 5 |
+| F5-07 | Diogo | 08/12/2026 | Padrão: exclusão de conta fora do MVP, por comando de admin | Plano da Fase 5 |
+| F7-01 | Diogo | 08/12/2026 | Padrão: medições sob demanda, resultados em `medicoes/` | Plano da Fase 7 |
+| F7-02 | Diogo | 08/12/2026 | Padrão: segunda consulta no `check_integrity.sql` | Plano da Fase 7 |
 
 *Ao responder, atualizem esta tabela. As decisões entram em `.paul/PROJECT.md` e nos planos das
 fases; mudanças no texto das specs entram em `especificacoes/ACOMODACOES.md`.*
