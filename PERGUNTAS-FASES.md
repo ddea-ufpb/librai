@@ -72,7 +72,10 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   - `progresso`: matrícula idempotente (REQ-36) sob chamadas simultâneas; desempenho = p95 de
     `list_class_difficulties` com N tentativas.
 - **Padrão:** a proposta acima.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão. `catalogo`: componente concorrente é a versão
+  otimista na edição e no status do sinal (REQ-43, `version_conflict`); desempenho é o p95 de
+  `get_sign`/`list_signs`. `progresso`: componente concorrente é a matrícula idempotente (REQ-36)
+  sob chamadas simultâneas; desempenho é o p95 de `list_class_difficulties` com N tentativas.
 
 ### G-07 · Testes com pessoas de fora da equipe
 - **Pergunta:** haverá teste com alunos ou professores reais (fora Diogo e Ivaldo) antes do fim do
@@ -208,7 +211,10 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   3. Aceitamos `image/png` em `reference_media` (muda REQ-44 e o OpenAPI) ou convertemos as imagens
      em vídeos curtos?
 - **Padrão:** vídeos curtos gravados por um integrante, com termo assinado; REQ-44 inalterado.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: vídeos curtos gravados por um integrante, com
+  termo assinado; REQ-44 inalterado. Quem aparece nos vídeos ainda será definido, e o termo ainda
+  não foi assinado. Como não temos, por ora, uma pessoa fluente em Libras, os vídeos não terão essa
+  validação, e isso fica registrado como limitação.
 
 ### F4-02 · Textos obrigatórios de cada letra
 - **Contexto:** para publicar, também é preciso `description_text`, e todo sinal mostra
@@ -217,14 +223,16 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   valor de `regional_variant` para o alfabeto manual ("Nacional")? Qual o texto de `source_credit`?
 - **Padrão:** Diogo escreve as descrições; `regional_variant = "Nacional"`;
   `source_credit = "Equipe LibrAI (DINF00071/UFPB)"`.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: Diogo escreve as descrições;
+  `regional_variant = "Nacional"`; `source_credit = "Equipe LibrAI (DINF00071/UFPB)"`.
 
 ### F4-03 · Quem faz a curadoria
 - **Contexto:** o ciclo é `draft → in_review → published`, com `reviewed_by`.
 - **Perguntas:** quem tem papel `admin` na demonstração? A revisão precisa ser de pessoa diferente
   de quem criou o sinal? Existe alguém fluente em Libras para revisar?
 - **Padrão:** Diogo e Ivaldo como admin; revisor diferente do autor (cada um revisa o do outro).
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: Diogo e Ivaldo como admin; cada um revisa o sinal
+  criado pelo outro. Não temos, por ora, uma pessoa fluente em Libras para revisar.
 
 ### F4-04 · Destino do corpus VLibras e do gabarito no MVP
 - **Contexto:** pela B-04, as glosas lexicais não geram tentativa nem ganham rótulo fictício, e no
@@ -233,20 +241,24 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
   2. Nova tabela de material de estudo, só leitura em A07: muda o DDL, o OpenAPI e a tela.
   3. Página estática gerada do `corpus.jsonl`, fora do banco.
 - **Padrão:** opção 1.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: opção 1. O corpus VLibras e o gabarito ficam fora
+  do sistema no MVP, como entregas do trabalho da disciplina.
 
 ### F4-05 · Licença dos dados do VLibras
 - **Contexto:** `FONTE.md` diz "licença específica dos dados a verificar". Os dados do Wikcionário
   são CC BY-SA 4.0.
 - **Pergunta:** alguém confirmou a licença dos dados do VLibras (LAVID/UFPB)? Só importa se o corpus
   aparecer no sistema (F4-04 opções 2 ou 3).
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Não confirmada: o `FONTE.md` continua com a licença dos dados do
+  VLibras a verificar. Não bloqueia o MVP, porque o corpus não aparece no sistema (F4-04, opção 1).
+  Precisa ser confirmada antes de adotar a opção 2 ou 3.
 
 ### F4-06 · Onde ficam os vídeos enviados
 - **Proposta:** em `/data/media` no volume `librai-data`, servidos pela própria API com
   autenticação, até 50 MB (REQ-44). Sem serviço de arquivos externo.
 - **Padrão:** a proposta.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: vídeos em `/data/media` no volume `librai-data`,
+  servidos pela própria API com autenticação, até 50 MB.
 
 ---
 
@@ -324,7 +336,8 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 - **Pergunta:** P01–P04 (turmas, alunos, desempenho, dificuldades) entram na demonstração final? Se
   entrarem, o professor da disciplina faz o papel de professor numa turma de teste?
 - **Padrão:** só se sobrar tempo após a Fase 7; senão, documentado como pós-MVP.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: P01–P04 só entram se sobrar tempo após a Fase 7;
+  senão, ficam documentados como pós-MVP.
 
 ---
 
@@ -349,6 +362,34 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 
 ---
 
+## Para o Diogo: reconhecimento das letras em tempo real
+
+### F3-06 · Como fazer a leitura em tempo real pela câmera
+- **Para:** Diogo (de Ivaldo, 10/12/2026)
+- **Contexto:** o projeto é reconhecimento em tempo real pela câmera do usuário. A especificação atual
+  descreve uma captura de cerca de 3 s por tentativa, com a média das probabilidades dos quadros.
+- **Direcionamento proposto:**
+  1. O aluno abre a câmera e se vê na tela; o MediaPipe extrai os pontos da mão a cada quadro, no
+     navegador.
+  2. O app mantém um buffer com os **últimos 30 quadros** (entra um novo, sai o mais antigo).
+  3. A **diferença entre os vetores** dos pontos de um quadro para o outro mostra se a mão está em
+     movimento ou parada.
+  4. Com a mão parada, a **posição atual dos pontos** define a letra: o app envia os 30 quadros em
+     `submit_attempt`, sem botão de gravar, e mostra a resposta.
+- **O que não muda:** o modelo atual (20 letras estáticas, sem retreino) e o envio só de landmarks.
+  30 quadros cabem no contrato (mínimo de 10 com mão, máximo de 90).
+- **Fica para depois:** reconhecer pelo próprio movimento (J, Z e, mais à frente, palavras) exige um
+  modelo treinado com sequências de quadros.
+- **Perguntas:**
+  1. De acordo com esse fluxo para a Fase 3?
+  2. A letra reconhecida deve aparecer ao vivo, antes de contar como tentativa? Se sim, é melhor uma
+     rota que só reconhece, sem gravar, ou rodar o modelo no navegador?
+  3. Qual limite de variação entre quadros conta como "mão parada"? Sugestão: medir com as fixtures
+     da F3-05.
+- **Resposta:**
+
+---
+
 ## Registro de respostas
 
 | Id | Respondido por | Data | Decisão resumida | Vira |
@@ -358,6 +399,7 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 | G-03 | Diogo | 08/12/2026 | Execução mista; revisão de PRs a definir | `.paul/PROJECT.md` |
 | G-04 | Diogo | 08/12/2026 | Qualquer administrador ativa a proteção da `main` | `.paul/PROJECT.md` |
 | G-05 | Diogo | 08/12/2026 | Diogo confere a visibilidade e dá acesso ao professor | `.paul/STATE.md` (pendência A-03) |
+| G-06 | Ivaldo | 10/12/2026 | Padrão: versão otimista no `catalogo`; matrícula idempotente no `progresso`; p95 em ambos | Planos das Fases 4 e 6 |
 | G-07 | Diogo | 08/12/2026 | Sem testes com pessoas de fora da equipe | `.paul/PROJECT.md` |
 | F2-01 | Diogo | 08/12/2026 | Padrão: ordem alfabética das 20 letras | Plano da Fase 2 |
 | F2-02 | Diogo | 08/12/2026 | Padrão: sessão começa pelos 5 primeiros sinais não dominados | `ACOMODACOES.md` (REQ-13) |
@@ -369,6 +411,12 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 | F3-03 | Diogo | 08/12/2026 | Padrão: autorizadas 2 linhas por letra do `dataset.csv` como fixture | Plano da Fase 3 |
 | F3-04 | Diogo | 08/12/2026 | Padrão: modelo em `modulos/captura/modelos/`; 1 uvicorn + pool | Plano da Fase 3 |
 | F3-05 | Diogo | 08/12/2026 | Padrão: letras A–E; página de coleta na Fase 3; termos: não informado | Plano da Fase 3 |
+| F4-01 | Ivaldo | 10/12/2026 | Padrão: vídeos gravados pela equipe com termo; quem grava a definir | Plano da Fase 4 |
+| F4-02 | Ivaldo | 10/12/2026 | Padrão: Diogo escreve as descrições; variante "Nacional" | Plano da Fase 4 |
+| F4-03 | Ivaldo | 10/12/2026 | Padrão: Diogo e Ivaldo admin, revisão cruzada | Plano da Fase 4 |
+| F4-04 | Ivaldo | 10/12/2026 | Padrão: corpus e gabarito fora do sistema no MVP | Plano da Fase 4 |
+| F4-05 | Ivaldo | 10/12/2026 | Licença dos dados do VLibras não confirmada; não bloqueia o MVP | Pendência |
+| F4-06 | Ivaldo | 10/12/2026 | Padrão: vídeos em `/data/media`, servidos pela API | Plano da Fase 4 |
 | F5-01 | Diogo | 08/12/2026 | Padrão: certificado local + proxy HTTPS no Compose para a demo | Plano da Fase 5 |
 | F5-02 | Diogo | 08/12/2026 | Padrão: cookie assinado com `LIBRAI_SECRET_KEY`; quem roda a demo gera a chave | Plano da Fase 5 |
 | F5-03 | Diogo | 08/12/2026 | Padrão: a equipe escreve o termo; sem revisão jurídica | Plano da Fase 5; limitação registrada |
@@ -376,6 +424,7 @@ Roteiro: [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 | F5-05 | Diogo | 08/12/2026 | Padrão: visual próprio; Android intermediário + Chrome; acessibilidade automática | Plano da Fase 5 |
 | F5-06 | Diogo | 08/12/2026 | Padrão: avaliar o Next 16 no início da Fase 5 | Plano da Fase 5 |
 | F5-07 | Diogo | 08/12/2026 | Padrão: exclusão de conta fora do MVP, por comando de admin | Plano da Fase 5 |
+| F6-01 | Ivaldo | 10/12/2026 | Padrão: P01–P04 só se sobrar tempo após a Fase 7 | `.paul/ROADMAP.md` |
 | F7-01 | Diogo | 08/12/2026 | Padrão: medições sob demanda, resultados em `medicoes/` | Plano da Fase 7 |
 | F7-02 | Diogo | 08/12/2026 | Padrão: segunda consulta no `check_integrity.sql` | Plano da Fase 7 |
 
