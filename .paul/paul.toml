@@ -17,11 +17,13 @@ phases = 7
 [phase]
 number = 2
 name = "Tutor — primeira fatia"
-status = "not_started"
+status = "in_progress"
 plans_completed = 0
 
 [loop]
-position = "IDLE"
+position = "PLAN"
+plan = "02-01"
+plan_path = "phases/02-tutor/02-01-PLAN.md"
 
 [satellite]
 groom = true
@@ -29,4 +31,4 @@ groom = true
 [stats]
 total_plans = 3
 total_phases = 7
-last_activity = "2026-12-03T20:28:32Z"
+last_activity = "2026-12-10T20:47:02Z"

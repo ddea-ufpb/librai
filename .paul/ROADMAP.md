@@ -21,9 +21,9 @@ Phases: 1 of 7 complete
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 1 | Fundação (scaffold, CI, schema, deploy) | 3/3 | ✅ Complete | 2026-12-03 |
-| 2 | Tutor — primeira fatia (decide_next + grafo, terminal) | TBD | Not started | - |
+| 2 | Tutor — primeira fatia (decide_next + grafo, terminal) | 0/3 | Planning | - |
 | 3 | Captura — submit_attempt, idempotência, pool | TBD | Not started | - |
-| 4 | Catálogo — curadoria e curriculum_order | TBD | Not started | - |
+| 4 | Catálogo — curadoria e curriculum_order | 0/3 | Planned (04-03 depende das Fases 3 e 5) | - |
 | 5 | Contas, consentimento e app do aluno | TBD | Not started | - |
 | 6 | Progresso e painel do professor (pós-MVP) | TBD | Not started | - |
 | 7 | Envelope medido (QS-01..QS-04, baseline) | TBD | Not started | - |
@@ -66,6 +66,11 @@ Phases: 1 of 7 complete
 - `tutor` declara o repositório como interface; a API implementa sobre SQLite (F2-03)
 - `low_confidence` com "a mão" (F2-04); portão de cobertura de 90% só para `librai_tutor` (F2-05)
 
+**Plans:**
+- [ ] 02-01: decide_next + generate_feedback (templates, fallback) + portão de 90%
+- [ ] 02-02: repositório (interface no tutor, SQLite na API): start_session (REQ-13 revisto), record_attempt, skip/abandon
+- [ ] 02-03: grafo LangGraph de 5 nós + FakeRecognizer + demo no terminal
+
 ### Phase 3: Captura
 
 **Goal:** `submit_attempt` com validação do payload, pool de reconhecimento (2×N, 503) e o RF real atrás de `recognize_sign`; limiar medido.
@@ -85,6 +90,11 @@ Phases: 1 of 7 complete
 - Modelo MediaPipe por hash SHA-256 e WASM servidos de `app/web/public/` (D-05) — pode cair na Fase 5 (web)
 
 ### Phase 4: Catálogo (mínimo C01/C02)
+
+**Plans:**
+- [ ] 04-01: sinal — criação/edição com versão otimista, transições, requisitos de publicação, rótulos (regras e duplo no catalogo, SQLite na API)
+- [ ] 04-02: vídeo de referência — tipo por conteúdo, limite em blocos, gravação atômica em /data/media
+- [ ] 04-03: rotas HTTP de curadoria + get_sign + leitura do vídeo (premissas P-1..P-8 a revalidar depois das Fases 3 e 5)
 
 **Scope (respostas de 10/12/2026):** vídeos curtos de referência gravados pela equipe com termo assinado, REQ-44 inalterado (F4-01); descrições de Diogo, `regional_variant = "Nacional"`, `source_credit = "Equipe LibrAI (DINF00071/UFPB)"` (F4-02); Diogo e Ivaldo admin com revisão cruzada (F4-03); corpus VLibras e gabarito fora do sistema (F4-04); vídeos em `/data/media`, servidos pela API (F4-06); envelope: versão otimista + p95 de `get_sign`/`list_signs` (G-06)
 

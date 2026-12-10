@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-12-03)
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 7 (Tutor — primeira fatia) — Not started
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-12-03 — Fase 1 completa (01-03 unificado), transição para a Fase 2
+Phase: 2 of 7 (Tutor — primeira fatia) — Planning
+Plan: 02-01 aprovado; 02-02 e 02-03 criados (APPLY depois do plano da Fase 4 e do markdown de pendências)
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-10 — Planos 02-02, 02-03, 04-01..03 e PENDENCIAS-FASES-3-5.md
 
 Progress:
 - Milestone: [█░░░░░░░░░] 14% (1 de 7 fases)
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ○        ○        ○     [Fase 2: pronto para planejar]
+  ✓        ○        ○     [Plan created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -45,6 +45,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Banco: `conectar` exige WAL; `aplicar_schema` versiona por user_version sob BEGIN IMMEDIATE
 - Pytest com filterwarnings=error; só a depreciação httpx do starlette é ignorada
 - ADR-0001..0008 valem como decisões fechadas; ADR-0008 é exceção explícita à AC-2 do FI-01
+- 10/12: ordem de trabalho definida pelo usuário: planejar a Fase 2 inteira (02-01..03) → planejar a Fase 4 → markdown de pendências das Fases 3 e 5 → só então APPLY (02-01 já aprovado)
+- 10/12: SQL do repositório do tutor fica na API (F2-03 literal, confirmado); demo vira `python -m librai_api.demo_tutor` (ajuste de C-04, registrar no ACOMODACOES no UNIFY do 02-03)
+- 10/12: Fase 4 em 3 planos (04-01 domínio, 04-02 vídeo, 04-03 HTTP com premissas das Fases 3/5); planejada à frente, executa depois da 5 (G-02)
+- 10/12: PENDENCIAS-FASES-3-5.md com G-08..10, P3-01..08, P5-01..07 para os alunos
+- 10/12: LangGraph 1.3.2 (estável na data) só no pacote do tutor
+- Fase 2 dividida em 3 planos: 02-01 decide_next + feedback + portão 90%; 02-02 repositório (start_session, record_attempt, skip/abandon); 02-03 grafo + FakeRecognizer + demo
 - Fase 1: API aplica o schema no startup; deploy via workflow_run com head_sha; `latest` só no topo da main; portas do host configuráveis
 - Respostas de PERGUNTAS.md (Diogo e Ivaldo; commit de Diogo, 01/12) viraram Key Decisions no PROJECT.md; 01-03 ganhou `permissions: {}` no workflow e permissões só no job (A-02)
 
@@ -81,10 +87,10 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ## Session Continuity
 
-Last session: 2026-12-03
-Stopped at: Fase 1 completa, pronta para planejar a Fase 2
-Next action: /paul:plan (Fase 2 — Tutor)
-Resume file: .paul/ROADMAP.md
+Last session: 2026-12-10
+Stopped at: Fases 2 e 4 planejadas; PENDENCIAS-FASES-3-5.md escrito
+Next action: /paul:apply .paul/phases/02-tutor/02-01-PLAN.md (alunos respondem PENDENCIAS-FASES-3-5.md em paralelo)
+Resume file: .paul/phases/02-tutor/02-01-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*
