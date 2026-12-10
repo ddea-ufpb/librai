@@ -22,8 +22,8 @@ plans_completed = 0
 
 [loop]
 position = "UNIFY"
-plan = "02-01"
-plan_path = "phases/02-tutor/02-01-PLAN.md"
+plan = "02-02"
+plan_path = "phases/02-tutor/02-02-PLAN.md"
 
 [satellite]
 groom = true
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 3
 total_phases = 7
-last_activity = "2026-12-10T21:20:44Z"
+last_activity = "2026-12-10T23:09:15Z"

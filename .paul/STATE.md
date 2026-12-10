@@ -17,20 +17,20 @@ See: .paul/PROJECT.md (updated 2026-12-03)
 
 Milestone: v0.1 Initial Release
 Phase: 2 of 7 (Tutor — primeira fatia) — Executing
-Plan: 02-01 concluído (SUMMARY); próximo: 02-02
-Status: Loop fechado; 02-02 pronto para APPLY
-Last activity: 2026-12-10 — UNIFY 02-01 (code-review sem achados)
+Plan: 02-02 concluído (SUMMARY); próximo: 02-03
+Status: Loop fechado; 02-03 pronto para APPLY
+Last activity: 2026-12-10 — UNIFY 02-02 (code-review: 4 achados corrigidos)
 
 Progress:
 - Milestone: [█░░░░░░░░░] 14% (1 de 7 fases)
-- Phase 2: [███░░░░░░░] 33%
+- Phase 2: [██████░░░░] 67%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete — 02-02 próximo]
+  ✓        ✓        ✓     [Loop complete — 02-03 próximo]
 ```
 
 ## Accumulated Context
@@ -50,6 +50,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 10/12: Fase 4 em 3 planos (04-01 domínio, 04-02 vídeo, 04-03 HTTP com premissas das Fases 3/5); planejada à frente, executa depois da 5 (G-02)
 - 10/12: PENDENCIAS-FASES-3-5.md com G-08..10, P3-01..08, P5-01..07 para os alunos
 - 10/12: 02-01 entregue: label None = wrong_sign com texto próprio (ACOMODACOES §3, depende da G-08)
+- 10/12: Ivaldo respondeu PENDENCIAS (493d5ed): padrões em quase tudo; P3-01 quer letra ao vivo antes da tentativa (mecanismo: Diogo); P5-06 vídeos sem pessoa nem termo. Faltam G-08 e G-10 (Diogo)
+- 10/12: 02-02 entregue: duplicata antes do status (REQ-25); sessão em curriculum_order; só UNIQUE de attempt é reclassificado como corrida
 - 10/12: LangGraph 1.3.2 (estável na data) só no pacote do tutor
 - Fase 2 dividida em 3 planos: 02-01 decide_next + feedback + portão 90%; 02-02 repositório (start_session, record_attempt, skip/abandon); 02-03 grafo + FakeRecognizer + demo
 - Fase 1: API aplica o schema no startup; deploy via workflow_run com head_sha; `latest` só no topo da main; portas do host configuráveis
@@ -89,9 +91,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: 02-01 unificado
-Next action: /paul:apply .paul/phases/02-tutor/02-02-PLAN.md
-Resume file: .paul/phases/02-tutor/02-02-PLAN.md
+Stopped at: 02-02 unificado
+Next action: /paul:apply .paul/phases/02-tutor/02-03-PLAN.md
+Resume file: .paul/phases/02-tutor/02-03-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*

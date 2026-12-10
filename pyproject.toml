@@ -36,7 +36,7 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
 # Auxiliares de teste importáveis (com importlib, conftest.py não é módulo importável).
-pythonpath = ["app/api/tests/db"]
+pythonpath = ["app/api/tests/db", "app/api/tests/repositorios"]
 # Aviso de terceiros (StarletteDeprecationWarning, subclasse de UserWarning): starlette 1.x
 # depreca httpx no TestClient. Só este aviso é silenciado;
 # qualquer outro aviso vira erro.
