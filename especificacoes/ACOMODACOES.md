@@ -3,7 +3,7 @@
 Registro de como as especificações de Diogo e de Ivaldo foram combinadas no projeto e de cada
 ponto em que o texto original mudou, ou vai mudar, para ficar coerente com as decisões da equipe.
 As perguntas e respostas de origem estão em [`PERGUNTAS.md`](../PERGUNTAS.md) (respostas de
-Diogo e Ivaldo, 01/12/2026). O estado do planejamento fica em `.paul/`.
+Diogo e Ivaldo, 01/12/2026) e de [`PERGUNTAS-FASES.md`](../PERGUNTAS-FASES.md) (08 e 10/12/2026). O estado do planejamento fica em `.paul/`.
 
 ## 1. Como as especificações se combinam
 
@@ -34,17 +34,22 @@ Layout que acomoda o README (módulos independentes) e o C4 (uma API, um SQLite)
 | C-05 | `contratos/ferramentas-agente.md` §4, template `wrong_sign` | "Parece que saiu {recognized_gloss}. Confira a referência de {gloss} e tente de novo." | "O sistema reconheceu {recognized_gloss} nesta tentativa. Quer rever o exemplo e tentar de novo?" | Atribui o resultado ao reconhecedor e não julga variante regional (R-03) |
 | ADR-0002 | `README.md` §"Dados e privacidade" | Decisões preliminares: vídeo retido opcionalmente, bucket com URL curta | Imagem nunca sai do navegador; nada de imagem nem `landmarks` persistido; consentimento antes da câmera; agregados com ≥ 3 alunos | O README antecedia a arquitetura; ADR-0002, REQ-11 e o schema já fecharam a questão |
 | R-07 | `arquitetura/riscos-e-lacunas.md` | Mão esquerda; espelhar a direita; fora J, Z, H, X | Mão direita, uma pessoa, quadro espelhado; espelhar todo quadro; fora H, J, K, X, Y, Z; fixtures com as duas mãos medem o efeito | C-01, C-02, D-04 |
+| F2-02 | `arquitetura/requisitos.md`, REQ-13 | Sessão com os `SESSION_SIZE` primeiros sinais publicados em `curriculum_order` | Primeiro os que o aluno ainda não dominou; completa com os dominados a partir do início; quem dominou todos recomeça | Com a regra antiga, quem domina A–E nunca chega ao F (PERGUNTAS-FASES.md, 10/12/2026) |
+| F2-04 | `contratos/ferramentas-agente.md` §4, template `low_confidence` | "…com as mãos bem no centro do quadro." | "…com a mão bem no centro do quadro." | O modelo usa uma mão por quadro |
 
 ## 3. Decisões que ainda vão mudar a spec (aplicar no plano indicado)
 
 | Id | Decisão | Onde vai mudar | Quando |
 |---|---|---|---|
-| Proporção da câmera | Enviar largura/altura do quadro **ou** fixar a proporção na captura | `openapi.yaml` (`AttemptRequest.landmarks`) se o payload mudar; `A02`/`A03` se a captura fixar proporção | Plano da Fase 3 |
-| B-04 | Prática e `curriculum_order` só com as 20 letras do modelo; glosas lexicais não geram tentativa nem recebem rótulo fictício | Como mostrar glosas lexicais em A07: hoje `sign.recognizer_label` e `curriculum_order` são NOT NULL, então elas ficam fora do banco no MVP | Plano da Fase 4 |
+| B-04 / F4-04 | Glosas lexicais, corpus VLibras e gabarito ficam fora do sistema no MVP (entregas do trabalho da disciplina) | Nada muda no DDL nem em A07; adotar outra opção exige confirmar antes a licença dos dados do VLibras (F4-05) | Decidido em 10/12/2026 |
 | C-03 | Grafo de 5 nós, `StateGraph` sem checkpointer | `riscos-e-lacunas.md` L-01 passa a "fechada" | Plano da Fase 2 |
 | D-03 | Uma mão por quadro; duas → pedir nova captura | `openapi.yaml` hoje aceita várias mãos por quadro; restringir ou rejeitar com erro definido | Plano da Fase 3 |
 | D-07 | Limiar 0,80 provisório; valor final por medição, em ADR | Novo ADR | Fase 3 |
 | C-07 | `LIBRAI_LLM_PROVIDER=none` na Fase 2; Ollama `qwen3:1.7b` só como experimento da Semana 8 | `riscos-e-lacunas.md` L-06 | Quando o experimento acontecer |
+| F3-01 | `landmarks` ganha `frame_width` e `frame_height` | `openapi.yaml` (`AttemptRequest.landmarks`); `ferramentas-agente.md` §2 | Plano da Fase 3 |
+| F3-02 | Duas mãos no quadro → 422 `multiple_hands`, não conta como tentativa | `openapi.yaml` (erros de `submit_attempt`); `requisitos.md` (novo REQ-62) | Plano da Fase 3 |
+| F3-06 | Reconhecimento contínuo: buffer de 30 quadros e envio automático quando a mão para (proposta de Ivaldo, aguardando Diogo) | A03, `submit_attempt`, talvez uma rota só de reconhecimento | Antes do plano da Fase 3 |
+| F2-01 | `curriculum_order` das 20 letras em ordem alfabética | Seed de desenvolvimento e cadastro do catálogo | Fases 2 e 4 |
 | B-03 | `CONTRATOS.md` (FI-02, com os duplos `FakeRecognizer`/`FakeTutor`), FI-01 de cada integrante e teste de independência | Novos artefatos | Antes da integração da Fase 3 |
 
 ## 4. Como registrar uma nova acomodação

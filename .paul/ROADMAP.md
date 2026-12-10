@@ -28,7 +28,7 @@ Phases: 1 of 7 complete
 | 6 | Progresso e painel do professor (pós-MVP) | TBD | Not started | - |
 | 7 | Envelope medido (QS-01..QS-04, baseline) | TBD | Not started | - |
 
-Fases 2 a 7 são provisórias; o detalhe vem quando cada uma for planejada.
+**Ordem de execução (G-02, 08/12/2026):** 2 → 3 → 5 → 4 (só C01/C02) → 7 → 6 (pós-MVP: só se sobrar tempo, F6-01). Os números das fases ficam como estão para não quebrar referências. Não há datas fixadas pela disciplina (G-01): o ritmo é definido pelo planejamento.
 
 ## Phase Details
 
@@ -61,7 +61,10 @@ Fases 2 a 7 são provisórias; o detalhe vem quando cada uma for planejada.
 - Feedback por template com `LIBRAI_LLM_PROVIDER=none`; `wrong_sign` reescrito (C-05, C-07)
 - `record_attempt` (sessão + tentativa + resultado, `BEGIN IMMEDIATE`) pertence ao tutor (D-02)
 - Demo `python -m librai_tutor.demo` com roteiro: acerto, baixa confiança, letra diferente, limite (C-04)
-- Sinais de teste = letras das 20 classes reais (B-04)
+- Sinais de teste = letras das 20 classes reais (B-04), `curriculum_order` alfabético (F2-01)
+- Seleção da sessão: primeiro os sinais ainda não dominados (REQ-13 revisto, F2-02)
+- `tutor` declara o repositório como interface; a API implementa sobre SQLite (F2-03)
+- `low_confidence` com "a mão" (F2-04); portão de cobertura de 90% só para `librai_tutor` (F2-05)
 
 ### Phase 3: Captura
 
@@ -73,11 +76,30 @@ Fases 2 a 7 são provisórias; o detalhe vem quando cada uma for planejada.
 - Copiar `librai_rf.joblib` com licença MIT; `scikit-learn==1.7.2`; teste carrega o modelo e prediz amostra do dataset original (C-01)
 - Vetor de 42 valores x/y (pulso, escala pulso→ponto 9) (C-02); uma mão por quadro, duas → nova captura (D-03)
 - Espelhar `x → 1 − x` em **todo** quadro (emula o `cv2.flip` do original) e provar com as fixtures (corrigir `ferramentas-agente.md` §2 e R-07)
-- Normalizar em coordenadas proporcionais aos pixels (dimensões no payload ou proporção fixa na captura — escolher no plano)
-- Fixtures: Diogo e Ivaldo, 5 letras × 20 tentativas (5 por mão de cada um), só mão e letra, termos fora do Git (D-04)
+- Normalizar em coordenadas proporcionais aos pixels: `frame_width`/`frame_height` no payload (F3-01); duas mãos → 422 `multiple_hands` (F3-02)
+- Modelo em `modulos/captura/modelos/` com licença; 1 processo uvicorn + pool de `RECOGNIZER_WORKERS` (F3-04); 40 linhas do `dataset.csv` como fixture (F3-03)
+- Fixtures das letras A–E com página de coleta mínima feita nesta fase (F3-05)
+- **Aberto:** reconhecimento contínuo com buffer de 30 quadros e envio automático com a mão parada (F3-06, proposta de Ivaldo aguardando Diogo)
+- Fixtures: Diogo e Ivaldo, letras A–E × 20 tentativas (5 por mão de cada um), só mão e letra, termos fora do Git (D-04)
 - Medição do limiar por limiar e por mão → ADR (D-07)
 - Modelo MediaPipe por hash SHA-256 e WASM servidos de `app/web/public/` (D-05) — pode cair na Fase 5 (web)
 
+### Phase 4: Catálogo (mínimo C01/C02)
+
+**Scope (respostas de 10/12/2026):** vídeos curtos de referência gravados pela equipe com termo assinado, REQ-44 inalterado (F4-01); descrições de Diogo, `regional_variant = "Nacional"`, `source_credit = "Equipe LibrAI (DINF00071/UFPB)"` (F4-02); Diogo e Ivaldo admin com revisão cruzada (F4-03); corpus VLibras e gabarito fora do sistema (F4-04); vídeos em `/data/media`, servidos pela API (F4-06); envelope: versão otimista + p95 de `get_sign`/`list_signs` (G-06)
+
+### Phase 5: Contas, consentimento e app do aluno
+
+**Scope (respostas de 08/12/2026):** proxy HTTPS com certificado local no Compose para a demo no celular (F5-01); cookie assinado com `LIBRAI_SECRET_KEY` do ambiente (F5-02); termo escrito pela equipe (F5-03); `create_admin` interativo (F5-04); visual próprio, Android intermediário + Chrome, acessibilidade automática (F5-05); Next 16 avaliado no início (F5-06); exclusão de conta fora do MVP (F5-07)
+
+### Phase 6: Progresso e professor (pós-MVP)
+
+**Scope:** só se sobrar tempo após a Fase 7 (F6-01); envelope: matrícula idempotente + p95 de `list_class_difficulties` (G-06)
+
+### Phase 7: Envelope medido
+
+**Scope (respostas de 08/12/2026):** scripts em `scripts/medicoes/` rodados sob demanda na máquina de referência (D-06), resultados em `medicoes/AAAA-MM-DD/`; CI só com versões curtas (F7-01); segunda consulta no `check_integrity.sql` (F7-02)
+
 ---
 *Roadmap created: 2026-11-30*
-*Last updated: 2026-12-03*
+*Last updated: 2026-12-10*

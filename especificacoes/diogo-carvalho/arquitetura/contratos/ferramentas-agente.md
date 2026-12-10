@@ -111,7 +111,7 @@ class Feedback:
 | Entrada ao LLM | Só `gloss`, `decision`, `decision_reason`, `recognized_gloss`, `attempt_number`, `max_attempts_per_sign`. **Sem** dado pessoal, sem `landmarks`, sem nome do aluno |
 | Saída | Texto livre truncado a 280 caracteres; o LLM **não** devolve nem altera `decision` (REQ-20) |
 | Tempo-limite | `LLM_TIMEOUT` = 3 s → fallback (REQ-21) |
-| Fallback | Template por `decision_reason`: `correct` → "Isso! Você fez {gloss}." · `wrong_sign` → "O sistema reconheceu {recognized_gloss} nesta tentativa. Quer rever o exemplo e tentar de novo?" · `low_confidence` → "Quase lá — tente de novo com as mãos bem no centro do quadro." · `max_attempts_reached` → "Vamos seguir e voltar a {gloss} depois." |
+| Fallback | Template por `decision_reason`: `correct` → "Isso! Você fez {gloss}." · `wrong_sign` → "O sistema reconheceu {recognized_gloss} nesta tentativa. Quer rever o exemplo e tentar de novo?" · `low_confidence` → "Quase lá — tente de novo com a mão bem no centro do quadro." · `max_attempts_reached` → "Vamos seguir e voltar a {gloss} depois." |
 | Configuração | `LIBRAI_LLM_PROVIDER` = `none` \| `local` \| `api`; com `none`, sempre template (permite rodar sem LLM e nos testes) |
 | Requisitos | REQ-20, REQ-21 |
 

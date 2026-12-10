@@ -68,7 +68,13 @@ PLAN ──▶ APPLY ──▶ UNIFY
   - Glosas lexicais: estratégia aceita (fora do banco no MVP; decidir A07 no plano da Fase 4)
   - Espelhamento: estratégia aceita (`x → 1 − x` em todo quadro); validar com fixtures na Fase 3
 
-- `PERGUNTAS-FASES.md` publicado em 03/12 (G-01..07, F2-01..05, F3-01..05, F4-01..06, F5-01..07, F6-01, F7-01..02): respostas alimentam o planejamento das Fases 2 a 7; F2-* antes de planejar a Fase 2
+- `PERGUNTAS-FASES.md` respondido (Diogo 08/12, Ivaldo 10/12): decisões no PROJECT.md e no ROADMAP.md; REQ-13 e template `low_confidence` alterados na spec (ACOMODACOES.md). Pendências:
+  - F3-06 (Ivaldo → Diogo): reconhecimento contínuo com buffer de 30 quadros e envio automático com a mão parada. Responder antes do plano da Fase 3. Cuidado: envio automático conta tentativas e interage com o limite de 3 (ADR-0008)
+  - G-03: quem revisa os PRs de quem
+  - G-05/A-03: Diogo confere a visibilidade dos pacotes e dá acesso ao professor
+  - F3-05: termos de consentimento das fixtures não informados; F4-01: quem aparece nos vídeos e termo ainda não assinado
+  - F4-05: licença dos dados do VLibras não confirmada (não bloqueia o MVP)
+  - Limitação registrada: sem pessoa fluente em Libras para revisar textos, vídeos e curadoria (F2-04, F4-01, F4-03)
 
 ### Blockers/Concerns
 - None (vocabulário alinhado por B-04: só as 20 letras do RF na prática)

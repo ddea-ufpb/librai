@@ -154,6 +154,14 @@ None yet.
 | Espelhamento: `x → 1 − x` em **todo** quadro antes da normalização, emulando o `cv2.flip` do original (não "só se Right"); validar com as fixtures da Fase 3 | Treino com quadro espelhado e mão direita | 2026-12-03 | Active |
 | Proporção da câmera: a normalização tem de usar coordenadas proporcionais aos pixels (o payload passa a trazer largura/altura do quadro, ou a captura fixa a proporção); mecanismo escolhido no plano da Fase 3 | Escala pulso→ponto 9 muda entre paisagem (treino) e retrato (celular) | 2026-12-03 | Active |
 | Glosas lexicais fora do banco no MVP; estudo delas em A07 decidido no plano da Fase 4 sem rótulo fictício nem mudança silenciosa do DDL | B-04 × `sign.recognizer_label`/`curriculum_order` NOT NULL | 2026-12-03 | Active |
+| Ordem de execução 2 → 3 → 5 → 4 (C01/C02) → 7 → 6 (pós-MVP); sem datas fixadas (G-01, G-02, F6-01) | Respostas de 08 e 10/12 | 2026-12-10 | Active |
+| Execução mista das fases (G-03); qualquer admin ativa a proteção da `main` (G-04); só a equipe e o professor usam o sistema (G-07) | Respostas de 08/12 | 2026-12-10 | Active |
+| Envelope de `catalogo`: versão otimista + p95 de `get_sign`/`list_signs`; de `progresso`: matrícula idempotente + p95 de `list_class_difficulties` (G-06) | Cada módulo cumpre sozinho os cinco itens | 2026-12-10 | Active |
+| Fase 2: letras em ordem alfabética; sessão começa pelos sinais não dominados (REQ-13 revisto); repositório como interface no `tutor`; cobertura de 90% só no `librai_tutor` (F2-01..05) | Respostas de 08/12 | 2026-12-10 | Active |
+| Fase 3: `frame_width`/`frame_height` no payload; 422 `multiple_hands`; 40 linhas do `dataset.csv` como fixture; modelo em `modulos/captura/modelos/`; 1 uvicorn + pool; fixtures A–E com página de coleta (F3-01..05) | Respostas de 08/12 | 2026-12-10 | Active |
+| Fase 4: vídeos da equipe com termo; descrições do Diogo; variante "Nacional"; admin com revisão cruzada; corpus VLibras fora do sistema; mídia em `/data/media` (F4-01..06) | Respostas de 10/12 | 2026-12-10 | Active |
+| Fase 5: HTTPS local no Compose; `LIBRAI_SECRET_KEY`; termo da equipe; `create_admin` interativo; Next 16 avaliado no início; exclusão fora do MVP (F5-01..07) | Respostas de 08/12 | 2026-12-10 | Active |
+| Fase 7: medições sob demanda em `scripts/medicoes/`, resultados em `medicoes/`; segunda consulta no `check_integrity.sql` (F7-01, F7-02) | Respostas de 08/12 | 2026-12-10 | Active |
 | Limiar 0,80 provisório; Fase 3 mede acerto e taxa de `low_confidence` por limiar e por mão; valor final em ADR (D-07) | L-02 | 2026-12-01 | Active |
 
 ## Lacunas abertas (não inventar — decidir no momento indicado)
@@ -168,7 +176,7 @@ None yet.
 | L-07 | Exclusão de conta | cascata; `consent` guardado por 5 anos | consolidação do grupo |
 | L-08 | Referência das letras em imagem ou vídeo | vídeo mp4/webm | consolidação do grupo |
 | — | Tamanho do corpus do tutor (96 < 150 pedidos) | 96; professor avaliou o trabalho sem objeção, sem dispensa formal (C-06) | não bloqueia |
-| — | Glosas lexicais como estudo (A07) não cabem no DDL: `sign.recognizer_label` e `curriculum_order` são NOT NULL e B-04 proíbe rótulo fictício | ficam fora do banco no MVP | planejamento do `catalogo` (Fase 4) |
+| ~~—~~ | Glosas lexicais como estudo (A07) | **fechada (F4-04):** fora do sistema no MVP | — |
 
 **Artefatos de entrada citados no README e ainda ausentes:** `CONTRATOS.md` (FI-02, com os duplos), FI-01 de cada integrante (§7–8) e teste de independência — marco: antes da integração da Fase 3, sem data (B-03); `scripts/verificar_rastreabilidade.py` — procurar no working tree original ou corrigir a doc. (`scripts/check_integrity.sql` já existe, 01-02.)
 
