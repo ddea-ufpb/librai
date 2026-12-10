@@ -21,7 +21,7 @@ Phases: 1 of 7 complete
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 1 | Fundação (scaffold, CI, schema, deploy) | 3/3 | ✅ Complete | 2026-12-03 |
-| 2 | Tutor — primeira fatia (decide_next + grafo, terminal) | 0/3 | Planning | - |
+| 2 | Tutor — primeira fatia (decide_next + grafo, terminal) | 1/3 | In progress | - |
 | 3 | Captura — submit_attempt, idempotência, pool | TBD | Not started | - |
 | 4 | Catálogo — curadoria e curriculum_order | 0/3 | Planned (04-03 depende das Fases 3 e 5) | - |
 | 5 | Contas, consentimento e app do aluno | TBD | Not started | - |
@@ -67,7 +67,7 @@ Phases: 1 of 7 complete
 - `low_confidence` com "a mão" (F2-04); portão de cobertura de 90% só para `librai_tutor` (F2-05)
 
 **Plans:**
-- [ ] 02-01: decide_next + generate_feedback (templates, fallback) + portão de 90%
+- [x] 02-01: decide_next + generate_feedback (templates, fallback) + portão de 90%
 - [ ] 02-02: repositório (interface no tutor, SQLite na API): start_session (REQ-13 revisto), record_attempt, skip/abandon
 - [ ] 02-03: grafo LangGraph de 5 nós + FakeRecognizer + demo no terminal
 

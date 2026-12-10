@@ -23,6 +23,9 @@ uv run ruff format --check .
 estagio "python: testes + cobertura de ramos >= 80%"
 uv run pytest --cov --cov-branch --cov-report=term-missing --cov-fail-under=80 -q
 
+estagio "python: cobertura de ramos do tutor >= 90% (QS-05, F2-05)"
+uv run coverage report --include="*/librai_tutor/*" --fail-under=90 --show-missing
+
 estagio "spec: openapi-spec-validator"
 uv run openapi-spec-validator "$OPENAPI_PATH"
 

@@ -30,6 +30,8 @@ jobs:
           uv run ruff format --check .
       - name: Testes + cobertura de ramos >= 80%
         run: uv run pytest --cov --cov-branch --cov-report=term-missing --cov-fail-under=80 -q
+      - name: Cobertura de ramos do tutor >= 90%
+        run: uv run coverage report --include="*/librai_tutor/*" --fail-under=90 --show-missing
 
   spec:
     runs-on: ubuntu-latest

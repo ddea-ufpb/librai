@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-12-03)
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 7 (Tutor — primeira fatia) — Planning
-Plan: 02-01 aprovado; 02-02 e 02-03 criados (APPLY depois do plano da Fase 4 e do markdown de pendências)
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-10 — Planos 02-02, 02-03, 04-01..03 e PENDENCIAS-FASES-3-5.md
+Phase: 2 of 7 (Tutor — primeira fatia) — Executing
+Plan: 02-01 concluído (SUMMARY); próximo: 02-02
+Status: Loop fechado; 02-02 pronto para APPLY
+Last activity: 2026-12-10 — UNIFY 02-01 (code-review sem achados)
 
 Progress:
 - Milestone: [█░░░░░░░░░] 14% (1 de 7 fases)
-- Phase 2: [░░░░░░░░░░] 0%
+- Phase 2: [███░░░░░░░] 33%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ✓     [Loop complete — 02-02 próximo]
 ```
 
 ## Accumulated Context
@@ -49,6 +49,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 10/12: SQL do repositório do tutor fica na API (F2-03 literal, confirmado); demo vira `python -m librai_api.demo_tutor` (ajuste de C-04, registrar no ACOMODACOES no UNIFY do 02-03)
 - 10/12: Fase 4 em 3 planos (04-01 domínio, 04-02 vídeo, 04-03 HTTP com premissas das Fases 3/5); planejada à frente, executa depois da 5 (G-02)
 - 10/12: PENDENCIAS-FASES-3-5.md com G-08..10, P3-01..08, P5-01..07 para os alunos
+- 10/12: 02-01 entregue: label None = wrong_sign com texto próprio (ACOMODACOES §3, depende da G-08)
 - 10/12: LangGraph 1.3.2 (estável na data) só no pacote do tutor
 - Fase 2 dividida em 3 planos: 02-01 decide_next + feedback + portão 90%; 02-02 repositório (start_session, record_attempt, skip/abandon); 02-03 grafo + FakeRecognizer + demo
 - Fase 1: API aplica o schema no startup; deploy via workflow_run com head_sha; `latest` só no topo da main; portas do host configuráveis
@@ -88,9 +89,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: Fases 2 e 4 planejadas; PENDENCIAS-FASES-3-5.md escrito
-Next action: /paul:apply .paul/phases/02-tutor/02-01-PLAN.md (alunos respondem PENDENCIAS-FASES-3-5.md em paralelo)
-Resume file: .paul/phases/02-tutor/02-01-PLAN.md
+Stopped at: 02-01 unificado
+Next action: /paul:apply .paul/phases/02-tutor/02-02-PLAN.md
+Resume file: .paul/phases/02-tutor/02-02-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*

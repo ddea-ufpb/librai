@@ -21,7 +21,7 @@ status = "in_progress"
 plans_completed = 0
 
 [loop]
-position = "PLAN"
+position = "UNIFY"
 plan = "02-01"
 plan_path = "phases/02-tutor/02-01-PLAN.md"
 
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 3
 total_phases = 7
-last_activity = "2026-12-10T20:47:02Z"
+last_activity = "2026-12-10T21:20:44Z"
