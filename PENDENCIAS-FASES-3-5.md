@@ -54,7 +54,7 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
   2. A proteção da `main` (PR + `ci-ok` obrigatórios, sem revisão obrigatória) é ativada agora,
      antes do APPLY da Fase 2?
 - **Padrão:** (1) sim, revisão cruzada; (2) ativar depois que este arquivo for respondido.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: revisão cruzada, e a proteção da `main` é ativada depois que este arquivo for respondido.
 
 ### G-10 · Visibilidade das imagens (G-05, A-03)
 - **Para:** Diogo
@@ -86,7 +86,9 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
   2. (a) + (b) + (c): a mão sai e volta, contagem regressiva de 1 s, e o botão continua.
   3. Sem letra ao vivo no MVP: só o indicador "mão detectada / parada".
   4. Sim: limiar medido com as fixtures e registrado no mesmo ADR do D-07.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) (1) Sim. (2) Ok, padrão: (a), (b) e (c). (3) Quero a letra reconhecida aparecendo ao vivo,
+  antes de contar como tentativa, porque o projeto é reconhecimento em tempo real. Entre a rota só de
+  reconhecimento e o modelo no navegador, a escolha técnica fica com o Diogo. (4) Ok, padrão.
 
 ### P3-02 · Termos das fixtures e data da coleta (F3-05)
 - **Contexto:** a coleta (A–E, 20 tentativas por letra, as duas mãos de cada um) depende de termo
@@ -98,7 +100,8 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
   3. Quando é a coleta?
 - **Padrão:** termo assinado antes da coleta; fixtures no repositório; coleta logo depois da página
   de coleta (primeiro plano da Fase 3).
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) (1) Sim, os termos já foram assinados. (2) Sim, as fixtures ficam no repositório.
+  (3) A data não está marcada; a coleta acontece logo depois da página de coleta.
 
 ### P3-03 · `CONTRATOS.md`, FI-01 e teste de independência (B-03)
 - **Contexto:** o README pede `CONTRATOS.md` (FI-02, com os duplos), uma FI-01 por integrante e um
@@ -111,14 +114,15 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
   3. "Teste de independência" = o módulo passa nos próprios testes sem importar outro módulo além
      dos contratos (verificado por um teste de imports no CI)?
 - **Padrão:** (1) sim, no fim da Fase 2; (2) cada um escreve a sua; (3) sim.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: rascunho do `CONTRATOS.md` no fim da Fase 2, cada um escreve a sua FI-01, e o
+  teste de independência é o teste de imports no CI.
 
 ### P3-04 · MediaPipe no navegador: Fase 3 ou 5? (D-05)
 - **Contexto:** a página de coleta (F3-05) roda o MediaPipe no navegador, então ela precisa do
   modelo (com hash SHA-256) e do WASM servidos de `app/web/public/`.
 - **Pergunta:** o D-05 entra na Fase 3, junto da página de coleta?
 - **Padrão:** sim. A Fase 5 só reaproveita.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: entra na Fase 3.
 
 ### P3-05 · Autenticação antes da Fase 5
 - **Contexto:** `submit_attempt` exige aluno autenticado com consentimento (REQ-01, REQ-08), mas
@@ -128,7 +132,7 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
     testes a substituem (`dependency_overrides`). A Fase 5 só troca a implementação.
   - (b) Trazer o núcleo de autenticação (login, cookie, consentimento) para a Fase 3.
 - **Padrão:** (a). Nenhuma rota fica aberta sem autenticação, e a Fase 3 não cresce.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: opção (a).
 
 ### P3-06 · Convenções HTTP compartilhadas
 - **Contexto:** a Fase 3 cria as primeiras rotas de negócio, e as próximas (Fase 5 e 04-03)
@@ -141,7 +145,7 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
      cada erro de domínio?
   3. Uma conexão SQLite por requisição (dependência que abre e fecha)?
 - **Padrão:** (1) escritos à mão, com teste de conformidade; (2) sim; (3) sim.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão nas três.
 
 ### P3-07 · Pool e máquina da demonstração (F3-04, QS-04)
 - **Perguntas:**
@@ -149,12 +153,13 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
   2. Valor padrão de `RECOGNIZER_WORKERS`?
 - **Padrão:** (1) notebook de quem conduz a demo, informado na Fase 3; (2) `2`, ajustável por
   variável de ambiente.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: notebook de quem conduzir a demo, ainda a definir; `RECOGNIZER_WORKERS=2`.
+  Com a letra ao vivo (P3-01), a carga do pool precisa ser medida nessa máquina.
 
 ### P3-08 · Medição do limiar (D-07)
 - **Pergunta:** quem roda a medição com as fixtures e escreve o ADR do limiar e da "mão parada"?
 - **Padrão:** o agente roda e redige; Diogo revisa e aprova.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: o agente roda e redige; Diogo revisa e aprova.
 
 ---
 
@@ -165,14 +170,14 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
 - **Perguntas:** quem escreve? Até quando? Onde fica: `especificacoes/` ou `app/web`?
 - **Padrão:** Diogo escreve com base no ADR-0002, antes do plano de UI da Fase 5; o texto fica em
   `especificacoes/termos/camera_processing-v1.md` e a versão é copiada para o app.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão.
 
 ### P5-02 · Limite de tentativas de login (REQ-03)
 - **Contexto:** 5 falhas em 15 minutos bloqueiam o e-mail. O DDL não tem tabela para isso.
 - **Pergunta:** o controle fica em memória (zera quando a API reinicia; basta, porque roda um único
   processo uvicorn, F3-04) ou numa tabela nova?
 - **Padrão:** em memória, com o reinício documentado como limitação.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: em memória.
 
 ### P5-03 · Rota que serve o vídeo de referência (F4-06)
 - **Contexto:** o OpenAPI devolve `reference_media.url`, mas não declara nenhuma rota que sirva o
@@ -182,7 +187,7 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
   - o aluno só lê vídeos de sinais publicados;
   - suporta `Range`, para o vídeo permitir avançar e voltar.
 - **Padrão:** sim, registrado no `ACOMODACOES.md`.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: adicionar a rota com as três regras.
 
 ### P5-04 · Telas da curadoria (C01/C02)
 - **Contexto:** o MVP inclui C01/C02 (G-02), mas o plano da Fase 4 cobre só o domínio e a API.
@@ -191,7 +196,7 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
   - (b) na própria Fase 5;
   - (c) não entram, e a curadoria usa a API (Swagger/`curl`) na demo?
 - **Padrão:** (a).
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: (a), plano 04-04.
 
 ### P5-05 · Regras da curadoria que a spec não cobre
 - **Para:** Ivaldo
@@ -204,13 +209,14 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
      `ffprobe` para medir no upload?
 - **Padrão:** (1) só processo; (2) não muda o status, e a troca fica registrada em
   `uploaded_by`/`uploaded_at`; (3) `NULL`.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: (1) só processo; (2) a troca não muda o status; (3) `duration_ms` fica `NULL`.
 
 ### P5-06 · Vídeos de referência: quem aparece e termo (F4-01)
 - **Para:** Ivaldo
 - **Pergunta:** quem grava os vídeos das letras? O termo de uso de imagem já foi assinado? Sem isso,
   nenhum sinal pode ser publicado (REQ-41: `consent_confirmed`).
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ainda não definimos quem grava, e o termo de uso de imagem não foi assinado. Precisa ser
+  resolvido antes de publicar qualquer sinal.
 
 ### P5-07 · Proxy HTTPS da demonstração (F5-01)
 - **Contexto:** a opção (a) foi aceita. Um jeito simples é o Caddy com `tls internal` num perfil
@@ -219,7 +225,8 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
 - **Pergunta:** de acordo? Quem testa a instalação do certificado no Android antes da demo?
 - **Padrão:** Caddy com `tls internal` no perfil `demo`; quem conduz a demo testa no próprio
   aparelho.
-- **Resposta:**
+- **Resposta:** (Ivaldo, 10/12/2026) Ok, padrão: Caddy com `tls internal` no perfil `demo`; quem conduzir a demo testa no
+  próprio aparelho.
 
 ---
 
@@ -227,4 +234,19 @@ Ordem de execução combinada (G-02): 2 → 3 → 5 → 4. A Fase 4 foi planejad
 
 | Id | Respondido por | Data | Decisão resumida | Vira |
 |---|---|---|---|---|
-| | | | | |
+| G-09 | Ivaldo | 10/12/2026 | Padrão: revisão cruzada; proteger a `main` depois | `.paul/PROJECT.md` |
+| P3-01 | Ivaldo | 10/12/2026 | De acordo, com a letra ao vivo antes da tentativa; mecanismo a definir por Diogo | Plano da Fase 3 |
+| P3-02 | Ivaldo | 10/12/2026 | Termos assinados; fixtures no repositório; coleta sem data | Plano da Fase 3 |
+| P3-03 | Ivaldo | 10/12/2026 | Padrão | Plano da Fase 3 |
+| P3-04 | Ivaldo | 10/12/2026 | Padrão: MediaPipe na Fase 3 | Plano da Fase 3 |
+| P3-05 | Ivaldo | 10/12/2026 | Padrão: `aluno_atual` responde 401 até a Fase 5 | Plano da Fase 3 |
+| P3-06 | Ivaldo | 10/12/2026 | Padrão | Plano da Fase 3 |
+| P3-07 | Ivaldo | 10/12/2026 | Padrão; máquina a definir | Plano da Fase 3 |
+| P3-08 | Ivaldo | 10/12/2026 | Padrão | Fase 3 |
+| P5-01 | Ivaldo | 10/12/2026 | Padrão: Diogo escreve o termo | Plano da Fase 5 |
+| P5-02 | Ivaldo | 10/12/2026 | Padrão: limite de login em memória | Plano da Fase 5 |
+| P5-03 | Ivaldo | 10/12/2026 | Padrão: `GET /api/v1/media/{media_id}` | `openapi.yaml`; `ACOMODACOES.md` |
+| P5-04 | Ivaldo | 10/12/2026 | Padrão: telas no plano 04-04 | Plano 04-04 |
+| P5-05 | Ivaldo | 10/12/2026 | Padrão nas três | Plano da Fase 4 |
+| P5-06 | Ivaldo | 10/12/2026 | Quem grava a definir; termo não assinado | Pendência |
+| P5-07 | Ivaldo | 10/12/2026 | Padrão: Caddy no perfil `demo` | Plano da Fase 5 |
