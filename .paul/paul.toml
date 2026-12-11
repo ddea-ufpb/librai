@@ -15,20 +15,20 @@ status = "in_progress"
 phases = 7
 
 [phase]
-number = 2
-name = "Tutor — primeira fatia"
-status = "in_progress"
+number = 3
+name = "Captura"
+status = "not_started"
 plans_completed = 0
 
 [loop]
-position = "UNIFY"
-plan = "02-02"
-plan_path = "phases/02-tutor/02-02-PLAN.md"
+position = "PLAN"
+plan = ""
+plan_path = ""
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 3
+total_plans = 9
 total_phases = 7
-last_activity = "2026-12-10T23:09:15Z"
+last_activity = "2026-12-11T00:13:17Z"

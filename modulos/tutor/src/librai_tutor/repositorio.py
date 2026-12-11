@@ -142,6 +142,10 @@ class RepositorioSessao(Protocol):
         """Levanta `SessaoNaoEncontrada`."""
         ...
 
+    def tentativa_por_client_id(self, session_id: str, client_attempt_id: str) -> Tentativa | None:
+        """Leitura para a checagem de idempotência antes de reconhecer (REQ-25)."""
+        ...
+
     def gravar_tentativa(self, nova: NovaTentativa) -> ResultadoGravacao:
         """Transação única (REQ-30). Ordem: duplicata → status → sinal → versão → grava.
 

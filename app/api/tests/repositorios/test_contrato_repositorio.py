@@ -157,6 +157,15 @@ def test_client_attempt_id_repetido_e_duplicada(amb):
     assert estado_sessao(amb.repo, estado.sessao.id).sessao.version == 1
 
 
+def test_tentativa_por_client_id(amb):
+    letras(amb)
+    estado = iniciar(amb)
+    gravada = gravar(amb, estado, "A", 0.5, "x1").tentativa
+    assert amb.repo.tentativa_por_client_id(estado.sessao.id, "x1") == gravada
+    assert amb.repo.tentativa_por_client_id(estado.sessao.id, "x2") is None
+    assert amb.repo.tentativa_por_client_id("outra-sessao", "x1") is None
+
+
 def test_reenvio_da_tentativa_que_finalizou_devolve_a_gravada(amb):
     letras(amb, "A")
     estado = iniciar(amb)

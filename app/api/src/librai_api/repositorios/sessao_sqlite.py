@@ -165,6 +165,9 @@ class RepositorioSessaoSqlite:
         with self._leitura():
             return self._ler_estado(self._ler_sessao(session_id))
 
+    def tentativa_por_client_id(self, session_id: str, client_attempt_id: str) -> Tentativa | None:
+        return self._por_client_id(session_id, client_attempt_id)
+
     def gravar_tentativa(self, nova: NovaTentativa) -> ResultadoGravacao:
         try:
             with self._transacao():

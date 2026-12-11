@@ -143,7 +143,7 @@ None yet.
 | "Dica" é conteúdo do feedback em `REPEAT`; enum, DDL e `decide_next` inalterados; README a ajustar (B-02) | Coerência com ADR-0001 | 2026-12-01 | Active |
 | Prática e `curriculum_order` só com as 20 letras do modelo; glosas lexicais não geram tentativa nem ganham rótulo fictício (B-04) | Modelo atual só reconhece letras estáticas | 2026-12-01 | Active |
 | Grafo de 5 nós `validar → reconhecer → decidir → redigir → gravar`, `StateGraph` sem checkpointer; LangGraph estável fixado no `uv.lock` (C-03, fecha L-01) | ADR-0006 | 2026-12-01 | Active |
-| Demo `python -m librai_tutor.demo`: 5 sinais, SQLite temporário, roteiro fixo do `FakeRecognizer` com acerto, baixa confiança, letra diferente e limite de tentativas (C-04) | Primeira fatia do FI-01 | 2026-12-01 | Active |
+| Demo `python -m librai_api.demo_tutor` (o SQL mora na API, F2-03): 5 sinais, SQLite temporário, roteiro fixo do `FakeRecognizer` com acerto, baixa confiança, letra diferente e limite de tentativas (C-04) | Primeira fatia do FI-01 | 2026-12-01 | Active |
 | `wrong_sign` = "O sistema reconheceu {recognized_gloss} nesta tentativa. Quer rever o exemplo e tentar de novo?"; demais templates mantidos (C-05) | Atribui ao reconhecedor; respeita variante regional | 2026-12-01 | Active |
 | Enriquecedor do corpus IFB é offline (Trabalho 2), fora do fluxo de tentativa e de `decide_next` (C-06) | Independência das Fases 2/3 | 2026-12-01 | Active |
 | Fase 2 com `LIBRAI_LLM_PROVIDER=none`; sem API paga; Ollama `qwen3:1.7b` é experimento da Semana 8 (C-07) | Sem chave nem faturamento | 2026-12-01 | Active |

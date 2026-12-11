@@ -7,13 +7,18 @@ recebe o reconhecedor por injeção. Assim a dependência vai só de captura par
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal, Protocol
 
 DecisionKind = Literal["REPEAT", "ADVANCE"]
 DecisionReason = Literal["correct", "wrong_sign", "low_confidence", "max_attempts_reached"]
 Outcome = Literal["mastered", "not_mastered"]
 FeedbackSource = Literal["llm", "template"]
+
+# Pontos da mão como chegam do cliente (AttemptRequest.landmarks). O tutor não inspeciona:
+# só repassa ao reconhecedor e descarta (REQ-11).
+Landmarks = Mapping[str, Any]
 
 _DECISOES = ("REPEAT", "ADVANCE")
 _MOTIVOS = ("correct", "wrong_sign", "low_confidence", "max_attempts_reached")
@@ -91,3 +96,12 @@ class Feedback:
             raise ValueError("text não pode ser vazio")
         if len(self.text) > 280:
             raise ValueError(f"text passa de 280 caracteres ({len(self.text)})")
+
+
+class Reconhecedor(Protocol):
+    """Ferramenta `recognize_sign` (ferramentas-agente.md §2). A captura implementa (Fase 3).
+
+    Levanta `SemMaoDetectada` (422) ou `ReconhecedorIndisponivel` (503).
+    """
+
+    async def reconhecer(self, landmarks: Landmarks) -> RecognitionResult: ...

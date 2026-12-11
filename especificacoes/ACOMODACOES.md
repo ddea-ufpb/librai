@@ -50,6 +50,7 @@ Layout que acomoda o README (módulos independentes) e o C4 (uma API, um SQLite)
 | F3-02 | Duas mãos no quadro → 422 `multiple_hands`, não conta como tentativa | `openapi.yaml` (erros de `submit_attempt`); `requisitos.md` (novo REQ-62) | Plano da Fase 3 |
 | F3-06 | Reconhecimento contínuo: buffer de 30 quadros e envio automático quando a mão para (proposta de Ivaldo, aguardando Diogo) | A03, `submit_attempt`, talvez uma rota só de reconhecimento | Antes do plano da Fase 3 |
 | F2-01 | `curriculum_order` das 20 letras em ordem alfabética | Seed de desenvolvimento e cadastro do catálogo | Fases 2 e 4 |
+| C-04 (demo) | A demo do tutor é `python -m librai_api.demo_tutor`, não `python -m librai_tutor.demo`: ela precisa do schema e do repositório SQLite, que moram na API (F2-03) | Nada na spec (o comando só aparecia no `.paul/PROJECT.md`) | Aplicado no 02-03 (10/12/2026) |
 | B-03 | `CONTRATOS.md` (FI-02, com os duplos `FakeRecognizer`/`FakeTutor`), FI-01 de cada integrante e teste de independência | Novos artefatos | Antes da integração da Fase 3 |
 | 02-01 (`wrong_sign` sem rótulo) | `RecognitionResult.label = None` é tratado como rótulo diferente (`wrong_sign`), mas o template usa `{recognized_gloss}`, que não existe nesse caso. Texto adotado no código (`librai_tutor/feedback.py`): "O sistema não reconheceu a letra nesta tentativa. Quer rever o exemplo e tentar de novo?" | `contratos/ferramentas-agente.md` §4, linha "Fallback" | Já em uso desde o 02-01 (10/12/2026); o texto da spec muda quando a G-08 for respondida |
 

@@ -33,6 +33,22 @@ class SinalDesatualizado(ErroTutor):
         self.estado = estado  # EstadoSessao atual, devolvido junto do 409 (REQ-26)
 
 
+class SemMaoDetectada(ErroTutor):
+    """REQ-28: poucos quadros com mão; não conta como tentativa (422)."""
+
+    codigo = "no_hand_detected"
+
+
+class ReconhecedorIndisponivel(ErroTutor):
+    """REQ-27 e §5: reconhecedor lento/fila cheia ou conflito persistente (503 + Retry-After)."""
+
+    codigo = "recognizer_unavailable"
+
+    def __init__(self, mensagem: str, retry_after: int = 1) -> None:
+        super().__init__(mensagem)
+        self.retry_after = retry_after
+
+
 class SessaoAtivaExistente(ErroTutor):
     """Interno: o índice único de sessão ativa barrou a criação (REQ-15). Nunca chega ao HTTP."""
 

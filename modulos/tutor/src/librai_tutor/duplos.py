@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime
 
 from librai_tutor.config import ConfigTutor
+from librai_tutor.contratos import Landmarks, RecognitionResult
 from librai_tutor.erros import SessaoAtivaExistente, SessaoInativa, SessaoNaoEncontrada
 from librai_tutor.repositorio import (
     Duplicada,
@@ -116,6 +117,9 @@ class RepositorioSessaoEmMemoria:
         ultima = max(do_sinal, key=lambda t: t.attempt_number, default=None)
         return EstadoSessao(sessao, self._sinais[sign_id][0], len(do_sinal) + 1, ultima)
 
+    def tentativa_por_client_id(self, session_id: str, client_attempt_id: str) -> Tentativa | None:
+        return self._por_client_id(session_id, client_attempt_id)
+
     def gravar_tentativa(self, nova: NovaTentativa) -> ResultadoGravacao:
         sessao = self._sessao(nova.session_id)
         existente = self._por_client_id(nova.session_id, nova.client_attempt_id)
@@ -221,3 +225,48 @@ class RepositorioSessaoEmMemoria:
             finished_at=finished_at,
             version=sessao.version + 1,
         )
+
+
+class FakeRecognizer:
+    """Reconhecedor que sempre devolve o mesmo resultado e conta as chamadas."""
+
+    def __init__(
+        self,
+        label: str | None,
+        confidence: float,
+        model_version: str = "fake-1",
+        inference_ms: int = 0,
+    ) -> None:
+        self.resultado = RecognitionResult(label, confidence, model_version, inference_ms)
+        self.chamadas = 0
+
+    async def reconhecer(self, landmarks: Landmarks) -> RecognitionResult:
+        self.chamadas += 1
+        return self.resultado
+
+
+class RoteiroRecognizer:
+    """Devolve os resultados em sequência; um item que é exceção é levantado."""
+
+    def __init__(self, roteiro: Sequence[RecognitionResult | Exception]) -> None:
+        self._roteiro = list(roteiro)
+        self.chamadas = 0
+
+    async def reconhecer(self, landmarks: Landmarks) -> RecognitionResult:
+        if self.chamadas >= len(self._roteiro):
+            raise AssertionError(f"roteiro esgotado depois de {self.chamadas} chamadas")
+        item = self._roteiro[self.chamadas]
+        self.chamadas += 1
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+class RecognizerQueFalha:
+    def __init__(self, erro: Exception) -> None:
+        self.erro = erro
+        self.chamadas = 0
+
+    async def reconhecer(self, landmarks: Landmarks) -> RecognitionResult:
+        self.chamadas += 1
+        raise self.erro

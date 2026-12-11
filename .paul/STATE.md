@@ -11,26 +11,26 @@ about: "LibrAI"
 See: .paul/PROJECT.md (updated 2026-12-03)
 
 **Core value:** Estudante de Libras pratica sozinho e sabe na hora se executou o sinal certo, com um agente que decide repetir ou avançar sem nunca dizer "errado" a quem acertou.
-**Current focus:** v0.1 · Fase 2 Tutor — primeira fatia (decide_next + grafo, terminal)
+**Current focus:** v0.1 · Fase 3 Captura — planejamento
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 7 (Tutor — primeira fatia) — Executing
-Plan: 02-02 concluído (SUMMARY); próximo: 02-03
-Status: Loop fechado; 02-03 pronto para APPLY
-Last activity: 2026-12-10 — UNIFY 02-02 (code-review: 4 achados corrigidos)
+Phase: 3 of 7 (Captura) — Not planned
+Plan: — (Fase 2 concluída: 02-01..03)
+Status: Fase 2 completa; pronto para planejar a Fase 3
+Last activity: 2026-12-10 — UNIFY 02-03, Fase 2 concluída
 
 Progress:
-- Milestone: [█░░░░░░░░░] 14% (1 de 7 fases)
-- Phase 2: [██████░░░░] 67%
+- Milestone: [███░░░░░░░] 29% (2 de 7 fases)
+- Phase 2: [██████████] 100%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete — 02-03 próximo]
+  ○        ○        ○     [Fase 2 fechada — planejar Fase 3]
 ```
 
 ## Accumulated Context
@@ -52,6 +52,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 10/12: 02-01 entregue: label None = wrong_sign com texto próprio (ACOMODACOES §3, depende da G-08)
 - 10/12: Ivaldo respondeu PENDENCIAS (493d5ed): padrões em quase tudo; P3-01 quer letra ao vivo antes da tentativa (mecanismo: Diogo); P5-06 vídeos sem pessoa nem termo. Faltam G-08 e G-10 (Diogo)
 - 10/12: 02-02 entregue: duplicata antes do status (REQ-25); sessão em curriculum_order; só UNIQUE de attempt é reclassificado como corrida
+- 10/12: 02-03 entregue: nós async (sqlite3 preso à thread), landmarks fora do estado do grafo (_Bolsa), até 3 regravações; demo `python -m librai_api.demo_tutor`
+- 10/12: Fase 2 concluída (02-01..03)
 - 10/12: LangGraph 1.3.2 (estável na data) só no pacote do tutor
 - Fase 2 dividida em 3 planos: 02-01 decide_next + feedback + portão 90%; 02-02 repositório (start_session, record_attempt, skip/abandon); 02-03 grafo + FakeRecognizer + demo
 - Fase 1: API aplica o schema no startup; deploy via workflow_run com head_sha; `latest` só no topo da main; portas do host configuráveis
@@ -91,9 +93,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-10
-Stopped at: 02-02 unificado
-Next action: /paul:apply .paul/phases/02-tutor/02-03-PLAN.md
-Resume file: .paul/phases/02-tutor/02-03-PLAN.md
+Stopped at: Fase 2 concluída (02-03 unificado)
+Next action: /paul:plan fase 3 (captura)
+Resume file: .paul/ROADMAP.md
 
 ---
 *STATE.md — Updated after every significant action*
